@@ -1,0 +1,14 @@
+{
+  "name": "grafyla",
+  "description": "Grafyla for Claude: the user's memory in Notion and the rules for acting on it.",
+  "owner": {
+    "name": "Grafyla"
+  },
+  "plugins": [
+    {
+      "name": "grafyla",
+      "source": "./plugins/grafyla",
+      "description": "Your memory in Notion, kept by Claude under Grafyla's public rules."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "release": "v0.1.21",
+  "commit": "57e4ffd61d653b678a6431482b36396465868584",
+  "manifest_sha256": "08ebbb7f430dadc497bf2faf0a900d6677540943908bd2ab899045210d023e10",
+  "field_text": {
+    "path": "files/engine/rules/fields/fixed.md",
+    "sha256": "d9da6c61f77c89e069b2c539b4fb5221490b3dfc932d857de9955f6bfba39980"
+  },
+  "plugin_version": "0.1.0",
+  "files": {
+    "files/engine/rules/README.md": "5f909dabbfab4171aeab1339992bddb601db21bc7d066f2a6ea9c8e0fc8cfa11",
+    "files/engine/rules/calendar.md": "85f40db11f3f46c3d44dc5cb9ed1d2ae3b9df3161717229f8b1055e746a9f534",
+    "files/engine/rules/core.md": "a48084e399024b8bb9d21a9d8ca2be41aeae782edcdbcca0c34358b8d513fc02",
+    "files/engine/rules/documents.md": "9c0468f23f88b50a59d4da49bb80008fc7bd7ba255addf3711247b67c2987dd9",
+    "files/engine/rules/finance.md": "ce5678f697052997e668234ecc19cbd5af578a4759f4d5bdbdd00ad7b194736a",
+    "files/engine/rules/health.md": "4b1ea6e8b9348aee22387f9a040579397f3a7c90389af0f9bf7463e9020ad6f1",
+    "files/engine/rules/install.md": "ec37ec0f07e4e0478f17138a84d563a2188362eb6de43d9a7a7e53b1e3c80ff8",
+    "files/engine/rules/mail.md": "edd3d82e766b4e8545a21a871cf01d4c28442a1a0a9aa0f28da7747e27a3aac6",
+    "files/engine/rules/notion.md": "8da575e4bd06f4b2a06c5778a46065cabd944643e0499a101f29ebc397e8eefc",
+    "files/engine/rules/repository.md": "823470961b7a069b30dc4661f269c8850838e55e2c93dee7d8a979ab6c7d8eb5",
+    "files/engine/rules/routines.md": "9591ee98954236a6fce1563be8cae0b4d6610a051466d5536339f71207614b7c",
+    "files/engine/rules/shopping.md": "ba4846632867459bd562654753e18e641334415aff06dabe68e5772d2e12b59b",
+    "files/engine/rules/topics.toml": "7b3da1612170f2885a930e7d783724d3aa85e7ca34a41fe9b0d1aa47981bd849",
+    "rules-index.md": "61eb99072ccbe454834e18ed315468a42671aadcbaafb45bf7ed9eb5388a13fd"
+  }
+}
