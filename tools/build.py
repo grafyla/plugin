@@ -9,7 +9,8 @@ each file's sha256 against the manifest, and writes the skill under plugins/graf
 record of what it took, source.json. `check` builds the same release again into a temporary
 directory and fails on any difference from what is committed anywhere under plugins/grafyla/: a
 rules file not byte for byte the release's, a hand edit of SKILL.md, a file too many or too few, a
-key in plugin.json or in the marketplace entry beyond the ones listed here. With --base (a
+key in plugin.json or in the marketplace entry beyond the ones listed here, an icon that is not the
+one image this file knows by its sha256. With --base (a
 checkout of the branch a pull request goes into) it also fails when the plugin changed and its
 version did not go up: users get a new copy only when the version changes.
 
@@ -38,7 +39,15 @@ FIELD = "engine/rules/fields/fixed.md"
 RULES = re.compile(r"^engine/rules/[^/]+$")  # the rules files themselves; not fields/
 TAG = re.compile(r"^v\d+\.\d+\.\d+$")
 VERSION = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
-PLUGIN_KEYS = {"name", "version", "description", "author", "homepage", "repository", "license"}
+PLUGIN_KEYS = {"name", "version", "description", "author", "homepage", "repository", "license", "icon"}
+# The icon is the one file of the plugin that no build writes: the Grafyla emblem, drawn once as a
+# 512 px PNG. plugin.json names it for the plugin's listing (Claude's manifest reference, «Directory
+# listing fields»: «the path of an image file inside the plugin»). The check holds it to this
+# sha256, so another image, or a file under its name that is no image, is refused until a person
+# looks at the new one and changes the line.
+ICON = "icon.png"
+ICON_SHA256 = "6ad015eb68aaf7b717618030905d6f0ffedbb239a770c0f4878eda62c5408ad4"
+PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 ENTRY_KEYS = {"name", "source", "description"}
 MARKET_KEYS = {"name", "description", "owner", "plugins"}
 
@@ -205,6 +214,8 @@ def check_names(root):
             raise Refused("%s has keys this check does not know: %s" % (what, ", ".join(extra)))
     if not VERSION.match(str(manifest.get("version", ""))):
         raise Refused("the version in plugin.json is not MAJOR.MINOR.PATCH")
+    if manifest.get("icon") != "./" + ICON:
+        raise Refused("plugin.json must name the icon ./%s and no other file" % ICON)
     if len(entries) != 1 or entries[0].get("source") != "./" + PLUGIN:
         raise Refused("marketplace.json must list exactly one plugin, at ./" + PLUGIN)
     if entries[0].get("name") != manifest.get("name") or manifest.get("name") != "grafyla":
@@ -225,6 +236,13 @@ def check(root, src, base_version):
         want, have = tree(os.path.join(tmp, PLUGIN)), tree(os.path.join(root, PLUGIN))
         if rd(os.path.join(tmp, "source.json")) != rd(os.path.join(root, "source.json")):
             raise Refused("source.json is not what a build of %s writes" % record["release"])
+    icon = have.get(ICON)
+    if icon is None:
+        raise Refused("the plugin has no %s, which plugin.json names" % ICON)
+    if not icon.startswith(PNG_MAGIC) or sha(icon) != ICON_SHA256:
+        raise Refused("%s is not the icon this check knows: look at the image, then update "
+                      "ICON_SHA256 in tools/build.py" % ICON)
+    want[ICON] = icon  # no build writes it: held by its sha256 above
     diff = sorted(set(want) ^ set(have)) + sorted(p for p in set(want) & set(have)
                                                    if want[p] != have[p])
     if diff:

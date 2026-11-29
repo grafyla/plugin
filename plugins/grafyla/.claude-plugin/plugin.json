@@ -1,11 +1,12 @@
 {
   "name": "grafyla",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Grafyla: your memory in Notion, kept by Claude under public rules. Safety first, asks before buying, sending or deleting.",
   "author": {
     "name": "Grafyla"
   },
   "homepage": "https://grafyla.com",
   "repository": "https://github.com/grafyla/plugin",
-  "license": "MIT"
+  "license": "MIT",
+  "icon": "./icon.png"
 }
