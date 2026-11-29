@@ -6,6 +6,7 @@ online step does), and how Claude itself loads the skill (a person, on a test ac
 import hashlib
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -167,24 +168,27 @@ class Scenarios(unittest.TestCase):
             build.build(self.root, "stable", self.rel.dir, "local")
 
     def test_change_without_version_bump_is_refused_and_bump_passes(self):
-        base = {"version": "0.1.0", "tree": build.tree_sha(self.root)}
+        p = os.path.join(self.root, build.PLUGIN, ".claude-plugin/plugin.json")
+        now = json.loads(rd(p))["version"]  # the committed version, whatever it is today
+        major, minor, patch = (int(n) for n in now.split("."))
+        above = f"{major}.{minor}.{patch + 1}"
+        base = {"version": now, "tree": build.tree_sha(self.root)}
         self.check(base)  # nothing changed: same version is fine
         self.rel.edit("engine/rules/core.md", b"new core\n")
         self.rel.manifest["files"]["engine/rules/core.md"] = sha(b"new core\n")
         self.rel.write_manifest()
         build.build(self.root, self.rel.tag, self.rel.dir, "local")
-        with self.assertRaisesRegex(build.Refused, "version 0.1.0 is not above 0.1.0"):
+        with self.assertRaisesRegex(build.Refused, f"version {re.escape(now)} is not above {re.escape(now)}"):
             self.check(base)
-        p = os.path.join(self.root, build.PLUGIN, ".claude-plugin/plugin.json")
-        for lower in ("0.0.9", "0.1"):
+        for lower in ("0.0.9", f"{major}.{minor}"):
             jedit(p, lambda m: m.update(version=lower))
             build.build(self.root, self.rel.tag, self.rel.dir, "local")
             with self.assertRaises(build.Refused):
                 self.check(base)
-        jedit(p, lambda m: m.update(version="0.1.1"))
+        jedit(p, lambda m: m.update(version=above))
         build.build(self.root, self.rel.tag, self.rel.dir, "local")
         self.check(base)
-        self.assertEqual(json.loads(rd(os.path.join(self.root, "source.json")))["plugin_version"], "0.1.1")
+        self.assertEqual(json.loads(rd(os.path.join(self.root, "source.json")))["plugin_version"], above)
 
     def test_base_that_is_not_a_checkout_is_refused(self):
         out = os.path.join(self.tmp, "nowhere")
