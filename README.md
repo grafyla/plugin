@@ -35,6 +35,10 @@ claude plugin install grafyla --marketplace grafyla/plugin
 - `rules-index.md` and `files/engine/rules/` — the topic index and the rules files of one release
   of [grafyla/releases](https://github.com/grafyla/releases), byte for byte.
 
+`plugins/grafyla/icon.png` is the Grafyla emblem, 512 px, named by `icon` in `plugin.json` for the
+plugin's listing; the check holds it to one sha256 (`ICON_SHA256` in `tools/build.py`), so a new
+image is a change a person makes on purpose.
+
 `source.json` records which release that is, the commit of its tag, the sha256 of every file
 taken and the plugin's version. The replaced paragraph and the skill's description are in
 `tools/build.py`; no file of the skill is edited by hand.
