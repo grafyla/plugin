@@ -1,8 +1,10 @@
 # Checks that the plugin is exactly a build of one release of grafyla/releases: every rules file
 # byte for byte the release's (sha256 against the release's manifest, read at its tag with no
-# token), SKILL.md what tools/build.py writes, nothing added by hand. On a pull request it also
-# refuses a change to the plugin that keeps the old version: people get a new copy only when the
-# version changes. Every night it reads the release again, so a tag that moved would show here.
+# token), SKILL.md what tools/build.py writes, no file or manifest key beyond what the build
+# makes. On a pull request it also fails a change to the plugin whose version did not go up:
+# people get a new copy only when the version changes. Every night it reads the release again,
+# so a tag that moved shows here as a red run. A red run blocks a merge only where a ruleset on
+# `main` requires this check; GitHub stops a schedule after 60 days with no activity.
 name: check
 
 on:
@@ -17,7 +19,7 @@ on:
 permissions: {}
 
 concurrency:
-  group: check-${{ github.event.pull_request.number || github.ref }}
+  group: check-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -38,7 +40,7 @@ jobs:
           path: .base
           persist-credentials: false
       - name: Scenarios of the build and its check
-        run: python3 -W error::ResourceWarning -m unittest -v tests.test_build
+        run: python3 -X dev -W error -m unittest -v tests.test_build
       - name: The plugin is the build of its release
         run: |
           if [ -d .base ]; then

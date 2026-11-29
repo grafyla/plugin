@@ -3,19 +3,25 @@
 Grafyla keeps your memory in your own Notion and gives Claude public rules for acting on it:
 danger signs first, the doctor decides about medicines, and Claude asks «Buy?», «Send?» or
 «Delete?» before it pays, sends or deletes anything. This repository is the Grafyla plugin
-marketplace for Claude. No personal data. License: MIT (`LICENSE`).
+marketplace for Claude. It holds no user's data. License: MIT (`LICENSE`).
+
+**Status: in testing.** The steps for people, with pictures, will be on
+[grafyla.com](https://grafyla.com) once the test is done; until then the site describes the other
+way to install, through GitHub and the instruction field — do not use both at once.
 
 ## Add it to Claude
 
-In Claude (web or app): **Customize → Plugins → Add → Add marketplace**, enter `grafyla/plugin`,
-turn on **Sync automatically**, then add the plugin **grafyla**. The repository is public, so no
-GitHub account is needed. Then connect Notion and send «Start the setup» in a new chat. The full
-steps, with pictures, are on [grafyla.com](https://grafyla.com).
+In Claude in a browser or the desktop app, on the **Plugins** page (**Customize → Plugins**):
+**Add → Add marketplace**, enter `grafyla/plugin`. The repository is public: no GitHub account is
+needed. Then add the plugin **grafyla** from the list, and turn on **Sync automatically** for the
+marketplace, so that a new version reaches you without a step of yours. Skills need **Settings →
+Capabilities → Code execution and file creation** turned on; Claude's help lists them for the Pro
+plan and above.
 
 In Claude Code:
 
 ```
-/plugin install grafyla --marketplace grafyla/plugin
+claude plugin install grafyla --marketplace grafyla/plugin
 ```
 
 ## What is inside
@@ -24,13 +30,14 @@ In Claude Code:
 
 - `SKILL.md` — the Grafyla instruction text for Claude: the field text of the release
   (`files/engine/rules/fields/fixed.md`) with one paragraph replaced, so that the rules are read
-  from the skill's own files and never from GitHub or the web, and its mark naming the plugin's
-  version;
+  from the skill's own files and never from GitHub or the web; its last line, the text's mark, as
+  in the release;
 - `rules-index.md` and `files/engine/rules/` — the topic index and the rules files of one release
   of [grafyla/releases](https://github.com/grafyla/releases), byte for byte.
 
-`source.json` records which release that is, the commit of its tag and the sha256 of every file
-taken. Nothing in the skill is written by hand.
+`source.json` records which release that is, the commit of its tag, the sha256 of every file
+taken and the plugin's version. The replaced paragraph and the skill's description are in
+`tools/build.py`; no file of the skill is edited by hand.
 
 ## A new version
 
@@ -41,8 +48,9 @@ python3 -m unittest -v tests.test_build
 ```
 
 `build` reads the release at its tag with no token, checks each file against the release's
-manifest and refuses on any mismatch. It also stops when a release changes the paragraph of the
-field text that the skill replaces: a person reads the new wording and updates `TOPIC_NOW` and
-`TOPIC_WAS_SHA256` in `tools/build.py` together. The workflow `check` runs the same check on every
-pull request, on `main` and every night, and refuses a change to the plugin that keeps the old
-version — Claude gives people a new copy only when the version changes.
+manifest and refuses on any mismatch, or when the index names a file the skill would not hold. It
+also stops when a release changes the paragraph of the field text that the skill replaces: a
+person reads the new wording and updates `TOPIC_NOW` and `TOPIC_WAS_SHA256` in `tools/build.py`
+together. The workflow `check` runs the check and its scenarios on every pull request, on each
+push to `main` and every night; on a pull request it also fails a change to the plugin whose
+version did not go up — Claude gives people a new copy only when the version changes.
