@@ -13,8 +13,8 @@ way to install, through GitHub and the instruction field — do not use both at 
 
 In Claude in a browser or the desktop app, on the **Plugins** page (**Customize → Plugins**):
 **Add → Add marketplace**, enter `grafyla/plugin`. The repository is public: no GitHub account is
-needed. Then add the plugin **grafyla** from the list, and turn on **Sync automatically** for the
-marketplace, so that a new version reaches you without a step of yours. Skills need **Settings →
+needed. In the same window make sure **Sync automatically** is on, so that a new version reaches
+you without a step of yours. Then add the plugin **grafyla** from the list. Skills need **Settings →
 Capabilities → Code execution and file creation** turned on; Claude's help lists them for the Pro
 plan and above.
 
