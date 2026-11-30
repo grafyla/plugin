@@ -63,9 +63,11 @@ DESCRIPTION = ("Grafyla: the user's memory in Notion and the rules for acting on
 # person reads the new one and updates both. From text mark 9 (release v0.1.24) the field reads
 # the index before any answer or action, not only on a topic about the user, and so does the
 # skill; «The bot there is you», which the field left to the index for its room, stays here —
-# the skill has no limit of 4 000 signs.
+# the skill has no limit of 4 000 signs. Text mark 10 (release v0.1.25) words the paragraph's
+# fallback «else, at» for «with none, or if it fails, at» — the skill reads its own files and no
+# address, so TOPIC_NOW stays as it is; only the fingerprint of the wording it replaces moves.
 TOPIC_START, TOPIC_END = "TOPIC RULES.", "IF RULES FAIL."
-TOPIC_WAS_SHA256 = "7d3228f55e55260b4f2b7f106bcf3fdebf376026a171aec3604db5cde8702097"
+TOPIC_WAS_SHA256 = "cd4ec32838ce8c20831cb8ccfab4e412eeaec722c7da74191f13450b3ded2acc"
 TOPIC_NOW = (
     "TOPIC RULES. They are the files of this skill: `rules-index.md` at its root names each "
     "topic's files, and the files are at the paths it gives, under `files/engine/rules/`. Where "
