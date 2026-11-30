@@ -55,6 +55,7 @@ python3 -m unittest -v tests.test_build
 manifest and refuses on any mismatch, or when the index names a file the skill would not hold. It
 also stops when a release changes the paragraph of the field text that the skill replaces: a
 person reads the new wording and updates `TOPIC_NOW` and `TOPIC_WAS_SHA256` in `tools/build.py`
-together. The workflow `check` runs the check and its scenarios on every pull request, on each
+together. One sentence more is replaced the same way, from the field text of mark 9 on: when rules
+fail the field says to check GitHub, the skill says to update the plugin (`FAIL_WAS`, `FAIL_NOW`). The workflow `check` runs the check and its scenarios on every pull request, on each
 push to `main` and every night; on a pull request it also fails a change to the plugin whose
 version did not go up — Claude gives people a new copy only when the version changes.

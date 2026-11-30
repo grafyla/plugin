@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), "tools"))
 import build  # noqa: E402
 
 rd, wr = build.rd, build.wr
-FIELD = rd(os.path.join(HERE, "fixtures", "fixed-v0.1.21.md")).decode("utf-8")
+FIELD = rd(os.path.join(HERE, "fixtures", "fixed-v0.1.24.md")).decode("utf-8")
 
 
 def sha(b):
@@ -33,7 +33,7 @@ def jedit(path, change):
 class Release:
     """A release directory shaped like grafyla/releases at a tag."""
 
-    def __init__(self, base, tag="v0.1.21", field=FIELD, index=b"# index\n"):
+    def __init__(self, base, tag="v0.1.24", field=FIELD, index=b"# index\n"):
         self.dir, self.tag = os.path.join(base, "release"), tag
         files = {"engine/rules/core.md": b"core rules\n", "engine/rules/health.md": b"health\n",
                  "engine/rules/topics.toml": b"[x]\n", "engine/rules/fields/fixed.md": field.encode(),
@@ -79,12 +79,22 @@ class Scenarios(unittest.TestCase):
         self.assertEqual(have, ["core.md", "health.md", "topics.toml"])
         text = rd(self.skill("SKILL.md")).decode("utf-8")
         self.assertIn("No other rules: not from GitHub, not from the web.", text)
-        self.assertNotIn("Read them with your GitHub connector", text)
+        self.assertNotIn("with your GitHub connector", text)
+        self.assertNotIn("raw.githubusercontent.com", text)
+        self.assertIn("Before any answer or action, read `rules-index.md` unless you hold it; on a topic it names, "
+                      "first read that topic's files in full — yourself, unasked, once a chat per topic. "
+                      "Unsure whose talk → one question.", text)
+        self.assertIn("«The bot» there is you.", text)
+        # when rules fail, a plugin's user is told to update the plugin, not to check GitHub
+        self.assertIn("what you will not do, and to update the Grafyla plugin.", text)
+        self.assertNotIn("check GitHub", text)
         # CORE-16 reads a mark only as this line alone; anything added to it is no mark
         self.assertEqual([ln for ln in text.splitlines() if ln.startswith("TEXT MARK")],
-                         ["TEXT MARK 8."])
+                         ["TEXT MARK 9."])
+        # the rest of the field text, word for word: only the two places the build names differ
         self.assertEqual(text.split("\n---\n\n", 1)[1].replace(build.TOPIC_NOW, ""),
-                         FIELD.replace(FIELD[FIELD.find("TOPIC RULES."):FIELD.find("IF RULES FAIL.")], ""))
+                         FIELD.replace(FIELD[FIELD.find("TOPIC RULES."):FIELD.find("IF RULES FAIL.")], "")
+                         .replace(build.FAIL_WAS, build.FAIL_NOW))
         self.assertTrue(text.startswith('---\nname: grafyla\ndescription: "'))
         self.assertLessEqual(len(build.DESCRIPTION), 200)
 
@@ -184,8 +194,14 @@ class Scenarios(unittest.TestCase):
         with self.assertRaisesRegex(build.Refused, "TOPIC RULES paragraph is not the one"):
             build.build(self.root, rel.tag, rel.dir, "local")
 
+    def test_changed_rules_fail_sentence_stops_the_build(self):
+        rel = Release(os.path.join(self.tmp, "f"),
+                      field=FIELD.replace("and to check GitHub.", "and to check the GitHub connection."))
+        with self.assertRaisesRegex(build.Refused, "IF RULES FAIL"):
+            build.build(self.root, rel.tag, rel.dir, "local")
+
     def test_field_text_without_one_mark_is_refused(self):
-        rel = Release(os.path.join(self.tmp, "c"), field=FIELD.replace("TEXT MARK 8.", ""))
+        rel = Release(os.path.join(self.tmp, "c"), field=FIELD.replace("TEXT MARK 9.", ""))
         with self.assertRaisesRegex(build.Refused, "TEXT MARK"):
             build.build(self.root, rel.tag, rel.dir, "local")
 
