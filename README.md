@@ -39,7 +39,9 @@ claude plugin install grafyla --marketplace grafyla/plugin
 
 - `SKILL.md` — the Grafyla instruction text for Claude: the field text of the release
   (`files/engine/rules/fields/fixed.md`) with one paragraph replaced, so that the rules are read
-  from the skill's own files and never from GitHub or the web; its last line, the text's mark, as
+  from the skill's own files and never from GitHub or the web, and one paragraph of the skill's
+  own before it, THE BLOCK: with the block missing from Claude's instructions or not whole, one
+  plain line a chat to paste it again or remove the plugin; its last line, the text's mark, as
   in the release;
 - `rules-index.md` and `files/engine/rules/` — the topic index and the rules files of one release
   of [grafyla/releases](https://github.com/grafyla/releases), byte for byte.
@@ -64,7 +66,9 @@ python3 -m unittest -v tests.test_build
 manifest and refuses on any mismatch, or when the index names a file the skill would not hold. It
 also stops when a release changes the paragraph of the field text that the skill replaces: a
 person reads the new wording and updates `TOPIC_NOW` and `TOPIC_WAS_SHA256` in `tools/build.py`
-together. One sentence more is replaced the same way, from the field text of mark 9 on: when rules
+together. It stops, too, when the release's block (`files/engine/rules/fields/plugin.md`, which the
+skill does not hold) is not «GRAFYLA START.», five numbered lines, «GRAFYLA END.», the shape THE
+BLOCK describes: then THE BLOCK in `TOPIC_NOW` and `BLOCK_LINES` change together. One sentence more is replaced the same way, from the field text of mark 9 on: when rules
 fail the field says to check GitHub, the skill says to update the plugin (`FAIL_WAS`, `FAIL_NOW`). The workflow `check` runs the check and its scenarios on every pull request, on each
 push to `main` and every night; on a pull request it also fails a change to the plugin whose
 version did not go up — Claude gives people a new copy only when the version changes.
