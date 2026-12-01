@@ -30,13 +30,18 @@ def jedit(path, change):
     wr(path, json.dumps(data, indent=2).encode())
 
 
+BLOCK = ("GRAFYLA START. For the user: a block.\n" + "".join("%d. line\n" % n for n in range(1, 6))
+         + "GRAFYLA END.\n")
+
+
 class Release:
     """A release directory shaped like grafyla/releases at a tag."""
 
-    def __init__(self, base, tag="v0.1.26", field=FIELD, index=b"# index\n"):
+    def __init__(self, base, tag="v0.1.26", field=FIELD, index=b"# index\n", block=BLOCK):
         self.dir, self.tag = os.path.join(base, "release"), tag
         files = {"engine/rules/core.md": b"core rules\n", "engine/rules/health.md": b"health\n",
                  "engine/rules/topics.toml": b"[x]\n", "engine/rules/fields/fixed.md": field.encode(),
+                 "engine/rules/fields/plugin.md": block.encode(),
                  "engine/rules/fields/bot.md": b"not taken\n", "engine/checks/run.py": b"not taken\n"}
         for p, data in files.items():
             os.makedirs(os.path.dirname(os.path.join(self.dir, "files", p)), exist_ok=True)
@@ -85,6 +90,31 @@ class Scenarios(unittest.TestCase):
                       "first read that topic's files in full — yourself, unasked, once a chat per topic. "
                       "Unsure whose talk → one question.", text)
         self.assertIn("«The bot» there is you.", text)
+        # the block in Claude's instructions: its own paragraph, after MAP and before TOPIC RULES,
+        # the shape the build holds the release's block to, and what the user is told
+        self.assertLess(text.index("\nMAP. "), text.index("\nTHE BLOCK. "))
+        self.assertLess(text.index("\nTHE BLOCK. "), text.index("\nTOPIC RULES. "))
+        self.assertIn("«GRAFYLA START.», five numbered lines, «GRAFYLA END.»", text)
+        self.assertEqual(build.BLOCK_LINES, 5)
+        # the first answer that holds the skill, not the chat's first; never an answer to danger signs
+        self.assertIn("once a chat, unless an earlier answer you can see already said it, in the first answer in "
+                      "which you hold this skill, whether or not it is the chat's first answer, never in an answer "
+                      "to danger signs (then in the next)", text)
+        # Cowork lives in the desktop app: named out before the list of places, not only after it
+        self.assertIn("On Claude's apps — claude.ai, the chat of the desktop and phone apps, their Projects; "
+                      "not Cowork, not Claude Code — ", text)
+        self.assertIn("whole, anywhere in that field, is enough.", text)
+        self.assertIn("Settings → Your Claude → Instructions (not a Project's instructions)", text)
+        # off as the block's own first line says: the plugin, then the block
+        self.assertIn("the Grafyla plugin removed in Claude's Plugins, then what is left of the block deleted.", text)
+        self.assertIn("from the Grafyla setup page, setup.grafyla.com/page;", text)
+        self.assertIn("This is the line CORE-16 asks for on the block — one a chat in all", text)
+        self.assertIn("Anywhere else — Claude Code, Cowork, a scheduled run, a place you cannot name — "
+                      "say nothing of the block.", text)
+        # the reason given to the user is no machinery: the block's line 5 says never to tell of loading
+        self.assertIn("Asked why: without it, Grafyla is not on in every chat.", text)
+        self.assertNotIn("opens this skill", text)
+        self.assertFalse(os.path.exists(self.skill("files/engine/rules/fields")))
         # when rules fail, a plugin's user is told to update the plugin, not to check GitHub
         self.assertIn("what you will not do, and to update the Grafyla plugin.", text)
         self.assertNotIn("check GitHub", text)
@@ -198,6 +228,23 @@ class Scenarios(unittest.TestCase):
         rel = Release(os.path.join(self.tmp, "f"),
                       field=FIELD.replace("and to check GitHub.", "and to check the GitHub connection."))
         with self.assertRaisesRegex(build.Refused, "IF RULES FAIL"):
+            build.build(self.root, rel.tag, rel.dir, "local")
+
+    def test_block_of_another_shape_stops_the_build(self):
+        six = BLOCK.replace("GRAFYLA END.", "6. line\nGRAFYLA END.")
+        for name, block in (("six", six), ("no end", BLOCK.replace("GRAFYLA END.\n", "")),
+                            ("no start", BLOCK.replace("GRAFYLA START. ", "START. ")),
+                            ("four", BLOCK.replace("5. line\n", ""))):
+            with self.subTest(name):
+                rel = Release(os.path.join(self.tmp, "blk-" + name.replace(" ", "")), block=block)
+                with self.assertRaisesRegex(build.Refused, "THE BLOCK"):
+                    build.build(self.root, rel.tag, rel.dir, "local")
+
+    def test_release_without_the_block_is_refused(self):
+        rel = Release(os.path.join(self.tmp, "noblk"))
+        del rel.manifest["files"][build.BLOCK]
+        rel.write_manifest()
+        with self.assertRaisesRegex(build.Refused, "has no engine/rules/fields/plugin.md"):
             build.build(self.root, rel.tag, rel.dir, "local")
 
     def test_field_text_without_one_mark_is_refused(self):

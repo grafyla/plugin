@@ -6,7 +6,7 @@
     "path": "files/engine/rules/fields/fixed.md",
     "sha256": "b20964a151c930b6ab8474cd6da11ec368749b2eaeeeee527c220facfdcd6bf2"
   },
-  "plugin_version": "0.1.6",
+  "plugin_version": "0.1.7",
   "files": {
     "files/engine/rules/README.md": "bdb3e001094c9032a1b6aa74ae345508f35f62c7a2564b62a22669392898d26b",
     "files/engine/rules/calendar.md": "85f40db11f3f46c3d44dc5cb9ed1d2ae3b9df3161717229f8b1055e746a9f534",

@@ -36,6 +36,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLUGIN = "plugins/grafyla"
 SKILL = PLUGIN + "/skills/grafyla"
 FIELD = "engine/rules/fields/fixed.md"
+# The block the setup page gives Claude for its instruction field. The skill takes nothing of it, but
+# its paragraph THE BLOCK describes it — first and last line, the count of numbered lines — so the
+# build reads it at the tag and stops on a block of another shape: a person updates THE BLOCK in
+# TOPIC_NOW and BLOCK_LINES together.
+BLOCK = "engine/rules/fields/plugin.md"
+BLOCK_FIRST, BLOCK_LAST, BLOCK_LINES = "GRAFYLA START.", "GRAFYLA END.", 5
+NUMBERED = re.compile(r"^[1-9][0-9]*\. ", re.M)
 RULES = re.compile(r"^engine/rules/[^/]+$")  # the rules files themselves; not fields/
 TAG = re.compile(r"^v\d+\.\d+\.\d+$")
 VERSION = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
@@ -66,9 +73,31 @@ DESCRIPTION = ("Grafyla: the user's memory in Notion and the rules for acting on
 # the skill has no limit of 4 000 signs. Text mark 10 (release v0.1.25) words the paragraph's
 # fallback «else, at» for «with none, or if it fails, at» — the skill reads its own files and no
 # address, so TOPIC_NOW stays as it is; only the fingerprint of the wording it replaces moves.
+# Plugin 0.1.7 puts THE BLOCK before TOPIC RULES, in the skill's own words: on Claude the block
+# «GRAFYLA START.» … «GRAFYLA END.» in the instruction field is what opens the skill in every chat,
+# and CORE-16 says what to do when it is missing, but deep in the rule of the text's mark. The
+# owner's live run of 01.12.2026 (memory-files #2094): block removed, plugin on — the skill opened on
+# a question about the notes, read core.md, and said nothing of the block. The skill's text is read
+# in full before anything else, so the line is here, and in no file of the release.
 TOPIC_START, TOPIC_END = "TOPIC RULES.", "IF RULES FAIL."
 TOPIC_WAS_SHA256 = "cd4ec32838ce8c20831cb8ccfab4e412eeaec722c7da74191f13450b3ded2acc"
 TOPIC_NOW = (
+    "THE BLOCK. On Claude's apps — claude.ai, the chat of the desktop and phone apps, their "
+    "Projects; not Cowork, not Claude Code — "
+    "Settings → Your Claude → Instructions (not a Project's instructions) is to hold the Grafyla "
+    "block: «GRAFYLA START.», five numbered lines, «GRAFYLA END.»; whole, anywhere in that field, is "
+    "enough. Not there, not whole, or no such instructions shown to you → once a chat, unless an "
+    "earlier answer you can see already said it, in the first "
+    "answer in which you hold this skill, whether or not it is the chat's first answer, never in an "
+    "answer to danger "
+    "signs (then in the next): one plain line in the user's language — the block is to be pasted "
+    "again, whole, at the very top of Settings → Your Claude → Instructions, from the Grafyla setup "
+    "page, setup.grafyla.com/page; or, to turn Grafyla off, the Grafyla plugin removed in Claude's "
+    "Plugins, then what "
+    "is left of the block deleted. Asked why: without it, Grafyla is not on in every chat. This is "
+    "the line CORE-16 asks for on the block — one a chat in all, its address said as here, "
+    "whatever the rules say of machinery. Anywhere else — Claude Code, Cowork, a scheduled run, a "
+    "place you cannot name — say nothing of the block. Then go on by this skill.\n\n"
     "TOPIC RULES. They are the files of this skill: `rules-index.md` at its root names each "
     "topic's files, and the files are at the paths it gives, under `files/engine/rules/`. Where "
     "the index says to read them in the repository `grafyla/releases` at a tag, read these files "
@@ -160,7 +189,10 @@ def release(tag, src, commit):
     if m.get("release") != tag:
         raise Refused("the manifest at %s names release %r" % (tag, m.get("release")))
     out = {}
-    wanted = sorted(k for k in m["files"] if RULES.match(k)) + [FIELD]
+    if BLOCK not in m["files"]:
+        raise Refused("%s has no %s: the skill's paragraph THE BLOCK describes a block that "
+                      "release does not give" % (tag, BLOCK))
+    wanted = sorted(k for k in m["files"] if RULES.match(k)) + [FIELD, BLOCK]
     for path in wanted:
         data = read("files/" + path)
         if sha(data) != m["files"][path]:
@@ -174,7 +206,18 @@ def release(tag, src, commit):
     if missing:
         raise Refused("the index of %s names files the skill would not hold: %s"
                       % (tag, ", ".join(missing)))
+    block_shape(out[BLOCK].decode("utf-8"))
     return m, sha(raw), out, index
+
+
+def block_shape(text):
+    lines = text.strip("\n").split("\n")
+    n = len(NUMBERED.findall(text))
+    if not (lines[0].startswith(BLOCK_FIRST + " ") or lines[0] == BLOCK_FIRST) \
+            or lines[-1] != BLOCK_LAST or n != BLOCK_LINES:
+        raise Refused("%s is not the block the skill's paragraph THE BLOCK describes (%r … %r, "
+                      "%d numbered lines; this one has %d): read it, update THE BLOCK in TOPIC_NOW "
+                      "and BLOCK_LINES together" % (BLOCK, BLOCK_FIRST, BLOCK_LAST, BLOCK_LINES, n))
 
 
 def plugin_version(root):
@@ -190,7 +233,7 @@ def build(root, tag, src, commit):
     os.makedirs(os.path.join(skill, "files/engine/rules"))
     taken = {}
     for path, data in files.items():
-        if path == FIELD:
+        if path in (FIELD, BLOCK):
             continue
         wr(os.path.join(skill, "files", path), data)
         taken["files/" + path] = sha(data)
