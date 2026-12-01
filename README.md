@@ -5,9 +5,10 @@ danger signs first, the doctor decides about medicines, and Claude asks «Buy?»
 «Delete?» before it pays, sends or deletes anything. This repository is the Grafyla plugin
 marketplace for Claude. It holds no user's data. License: MIT (`LICENSE`).
 
-**Status: in testing.** The steps for people, with pictures, will be on
-[grafyla.com](https://grafyla.com) once the test is done; until then the site describes the other
-way to install, through GitHub and the instruction field — do not use both at once.
+**Status: in testing.** On Claude, Grafyla is this plugin and a block of lines at the very top of
+Claude's instructions. The steps for people are on the setup page,
+[setup.grafyla.com/page](https://setup.grafyla.com/page/) (choose Claude). If Claude was set up earlier the
+other way, with the one text through GitHub in the instruction field, take that text out: not both.
 
 ## Add it to Claude
 
@@ -15,8 +16,16 @@ In Claude in a browser or the desktop app, on the **Plugins** page (**Customize 
 **Add → Add marketplace**, enter `grafyla/plugin`. The repository is public: no GitHub account is
 needed. In the same window make sure **Sync automatically** is on, so that a new version reaches
 you without a step of yours. Then add the plugin **grafyla** from the list. Skills need **Settings →
-Capabilities → Code execution and file creation** turned on; Claude's help lists them for the Pro
-plan and above.
+Capabilities → Code execution and file creation** turned on. The plugin works on every plan, Free
+included: Grafyla was tested on a Free account in November 2026, though Claude's help on plugins
+(read 01.12.2026) lists only the paid plans. On Free the message limit is small and may run out
+before the setup is done, so the setup page asks for Pro or above.
+
+Then paste the block, from «GRAFYLA START» to «GRAFYLA END», at the very top of **Settings → Your
+Claude → Instructions**, above what is already there, and save. The setup page gives it; it is
+`files/engine/rules/fields/plugin.md` of the release in `source.json`. The block has Claude open the
+skill in every chat, and says what Claude tells the user if the skill does not open. To turn Grafyla
+off: remove the plugin first, then delete the block.
 
 In Claude Code:
 
