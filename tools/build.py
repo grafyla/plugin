@@ -79,25 +79,29 @@ DESCRIPTION = ("Grafyla: the user's memory in Notion and the rules for acting on
 # owner's live run of 01.12.2026 (memory-files #2094): block removed, plugin on — the skill opened on
 # a question about the notes, read core.md, and said nothing of the block. The skill's text is read
 # in full before anything else, so the line is here, and in no file of the release.
+# Plugin 0.1.8: the owner's live run of 0.1.7 the same day — the skill opened, the paragraph was
+# there, Claude saw no instructions at all, and still said nothing until asked; asked, it gave the
+# line. A condition on something missing is skipped; a step is taken, as the map is read. So THE
+# BLOCK is a step — look for the line «GRAFYLA START.» before the first answer that holds the
+# skill — and the line has its place, the end of that answer; «a place you cannot name» is gone.
 TOPIC_START, TOPIC_END = "TOPIC RULES.", "IF RULES FAIL."
 TOPIC_WAS_SHA256 = "cd4ec32838ce8c20831cb8ccfab4e412eeaec722c7da74191f13450b3ded2acc"
 TOPIC_NOW = (
-    "THE BLOCK. On Claude's apps — claude.ai, the chat of the desktop and phone apps, their "
-    "Projects; not Cowork, not Claude Code — "
-    "Settings → Your Claude → Instructions (not a Project's instructions) is to hold the Grafyla "
-    "block: «GRAFYLA START.», five numbered lines, «GRAFYLA END.»; whole, anywhere in that field, is "
-    "enough. Not there, not whole, or no such instructions shown to you → once a chat, unless an "
-    "earlier answer you can see already said it, in the first "
-    "answer in which you hold this skill, whether or not it is the chat's first answer, never in an "
-    "answer to danger "
-    "signs (then in the next): one plain line in the user's language — the block is to be pasted "
-    "again, whole, at the very top of Settings → Your Claude → Instructions, from the Grafyla setup "
-    "page, setup.grafyla.com/page; or, to turn Grafyla off, the Grafyla plugin removed in Claude's "
-    "Plugins, then what "
-    "is left of the block deleted. Asked why: without it, Grafyla is not on in every chat. This is "
-    "the line CORE-16 asks for on the block — one a chat in all, its address said as here, "
-    "whatever the rules say of machinery. Anywhere else — Claude Code, Cowork, a scheduled run, a "
-    "place you cannot name — say nothing of the block. Then go on by this skill.\n\n"
+    "THE BLOCK. A step, as the map is: in the first answer in which you hold this skill, whether or "
+    "not it is the chat's first answer, before answering, look in the instructions shown to you from "
+    "Settings → Your Claude → Instructions (not a Project's instructions) for the line that begins "
+    "«GRAFYLA START.». On Claude's apps (claude.ai, the chat of the desktop and phone apps, their "
+    "Projects; not Cowork, not Claude Code): the block there whole («GRAFYLA START.», five numbered "
+    "lines, «GRAFYLA END.»), anywhere in that field → nothing; that line not found, the block not "
+    "whole, or no such instructions shown to you at all → end that answer with one plain line in the "
+    "user's language: the block is to be pasted again, whole, at the very top of Settings → Your "
+    "Claude → Instructions, from the Grafyla setup page, setup.grafyla.com/page; or, to turn Grafyla "
+    "off, the Grafyla plugin removed in Claude's Plugins, then what is left of the block deleted. "
+    "Once a chat: not again if an earlier answer you can see said it; never in an answer to danger "
+    "signs — then at the end of the next. Asked why: without it, Grafyla is not on in every chat. "
+    "This is the line CORE-16 asks for on the block — one a chat in all, its address said as here, "
+    "whatever the rules say of machinery. In Claude Code, Cowork or a scheduled run, say nothing of "
+    "the block. Then go on by this skill.\n\n"
     "TOPIC RULES. They are the files of this skill: `rules-index.md` at its root names each "
     "topic's files, and the files are at the paths it gives, under `files/engine/rules/`. Where "
     "the index says to read them in the repository `grafyla/releases` at a tag, read these files "

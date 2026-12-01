@@ -40,9 +40,11 @@ claude plugin install grafyla --marketplace grafyla/plugin
 - `SKILL.md` — the Grafyla instruction text for Claude: the field text of the release
   (`files/engine/rules/fields/fixed.md`) with one paragraph replaced, so that the rules are read
   from the skill's own files and never from GitHub or the web, and one paragraph of the skill's
-  own before it, THE BLOCK: on Claude's apps, with the block missing from Settings → Your Claude →
-  Instructions or not whole, one plain line a chat to paste it again, or to remove the plugin and
-  then what is left of the block; its last line, the text's mark, as in the release;
+  own before it, THE BLOCK: a step, as reading the map is — on Claude's apps, before the first
+  answer that holds the skill, look for the block in Settings → Your Claude → Instructions; missing
+  or not whole, one plain line at the end of that answer, once a chat, to paste it again, or to
+  remove the plugin and then what is left of the block; its last line, the text's mark, as in the
+  release;
 - `rules-index.md` and `files/engine/rules/` — the topic index and the rules files of one release
   of [grafyla/releases](https://github.com/grafyla/releases), byte for byte.
 
