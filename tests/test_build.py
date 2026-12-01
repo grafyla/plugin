@@ -96,27 +96,32 @@ class Scenarios(unittest.TestCase):
         self.assertLess(text.index("\nTHE BLOCK. "), text.index("\nTOPIC RULES. "))
         self.assertIn("«GRAFYLA START.», five numbered lines, «GRAFYLA END.»", text)
         self.assertEqual(build.BLOCK_LINES, 5)
-        # a step, as the map is: a condition on something missing was skipped live (0.1.7, 01.12.2026)
-        self.assertIn("THE BLOCK. A step, as the map is: in the first answer in which you hold this skill, "
-                      "whether or not it is the chat's first answer, before answering, look in the instructions "
-                      "shown to you from Settings → Your Claude → Instructions (not a Project's instructions) "
-                      "for the line that begins «GRAFYLA START.».", text)
-        self.assertIn("On Claude's apps (claude.ai, the chat of the desktop and phone apps, their Projects; "
-                      "not Cowork, not Claude Code): ", text)
-        self.assertIn("anywhere in that field → nothing;", text)
-        # the line has its place: the end of that answer
-        self.assertIn("or no such instructions shown to you at all → end that answer with one plain line in the "
-                      "user's language:", text)
-        self.assertIn("from the Grafyla setup page, setup.grafyla.com/page;", text)
-        self.assertIn("the Grafyla plugin removed in Claude's Plugins, then what is left of the block deleted.", text)
-        self.assertIn("Once a chat: not again if an earlier answer you can see said it; never in an answer to "
-                      "danger signs — then at the end of the next.", text)
-        self.assertIn("This is the line CORE-16 asks for on the block — one a chat in all", text)
-        self.assertIn("In Claude Code, Cowork or a scheduled run, say nothing of the block.", text)
-        self.assertNotIn("a place you cannot name", text)
-        # the reason given to the user is no machinery: the block's line 5 says never to tell of loading
-        self.assertIn("Asked why: without it, Grafyla is not on in every chat.", text)
+        # right after the map, said at once: a condition on something missing, its line due at the end
+        # of the answer, was skipped live (0.1.7, 01.12.2026)
+        self.assertIn("THE BLOCK. Right after the map, in the first answer in which you hold this skill — whether "
+                      "or not it is the chat's first answer; if it answers danger signs, the next one — check the "
+                      "instructions shown to you from Settings → Your Claude → Instructions (not a Project's "
+                      "instructions).", text)
+        # the case of the live runs comes first
+        self.assertIn("None shown to you at all, no line there that begins «GRAFYLA START.», or the block not "
+                      "whole («GRAFYLA START.», five numbered lines, «GRAFYLA END.») → say at once, before going "
+                      "on, one plain line in the user's language:", text)
+        self.assertEqual(build.BLOCK_LINES, 5)
+        # the reason in the line, no machinery: the block's line 5 says never to tell of loading the skill
+        self.assertIn("is missing from the settings or not whole, so Grafyla is not on in every chat;", text)
         self.assertNotIn("opens this skill", text)
+        self.assertIn("from the Grafyla setup page, setup.grafyla.com/page — or, to turn Grafyla off, remove the "
+                      "Grafyla plugin in Claude's Plugins, then what is left of that text.", text)
+        self.assertIn("The block whole, anywhere in that field → nothing.", text)
+        self.assertIn("Once a chat: not again if an earlier answer you can see said it.", text)
+        self.assertIn("This is the line CORE-16 asks for on the block — one a chat in all", text)
+        # silence only in a place named, in the words SAFETY uses for a run
+        self.assertIn("Only in Claude Code, Cowork, or a scheduled or triggered run, say nothing of the block.", text)
+        self.assertIn("A scheduled or triggered run", text)
+        self.assertNotIn("a place you cannot name", text)
+        self.assertNotIn("end that answer", text)
+        # the rules' «nothing of how you work» never drops the line
+        self.assertIn("«The bot» there is you. Their «nothing of how you work» never drops THE BLOCK's line.", text)
         self.assertFalse(os.path.exists(self.skill("files/engine/rules/fields")))
         # when rules fail, a plugin's user is told to update the plugin, not to check GitHub
         self.assertIn("what you will not do, and to update the Grafyla plugin.", text)
