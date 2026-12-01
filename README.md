@@ -15,8 +15,8 @@ In Claude in a browser or the desktop app, on the **Plugins** page (**Customize 
 **Add → Add marketplace**, enter `grafyla/plugin`. The repository is public: no GitHub account is
 needed. In the same window make sure **Sync automatically** is on, so that a new version reaches
 you without a step of yours. Then add the plugin **grafyla** from the list. Skills need **Settings →
-Capabilities → Code execution and file creation** turned on; Claude's help lists them for the Pro
-plan and above.
+Capabilities → Code execution and file creation** turned on; Claude's help lists them on every plan,
+Free included (read 01.12.2026).
 
 In Claude Code:
 

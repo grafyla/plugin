@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), "tools"))
 import build  # noqa: E402
 
 rd, wr = build.rd, build.wr
-FIELD = rd(os.path.join(HERE, "fixtures", "fixed-v0.1.25.md")).decode("utf-8")
+FIELD = rd(os.path.join(HERE, "fixtures", "fixed-v0.1.26.md")).decode("utf-8")
 
 
 def sha(b):
@@ -33,7 +33,7 @@ def jedit(path, change):
 class Release:
     """A release directory shaped like grafyla/releases at a tag."""
 
-    def __init__(self, base, tag="v0.1.25", field=FIELD, index=b"# index\n"):
+    def __init__(self, base, tag="v0.1.26", field=FIELD, index=b"# index\n"):
         self.dir, self.tag = os.path.join(base, "release"), tag
         files = {"engine/rules/core.md": b"core rules\n", "engine/rules/health.md": b"health\n",
                  "engine/rules/topics.toml": b"[x]\n", "engine/rules/fields/fixed.md": field.encode(),
