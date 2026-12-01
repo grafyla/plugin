@@ -96,10 +96,20 @@ class Scenarios(unittest.TestCase):
         self.assertLess(text.index("\nTHE BLOCK. "), text.index("\nTOPIC RULES. "))
         self.assertIn("«GRAFYLA START.», five numbered lines, «GRAFYLA END.»", text)
         self.assertEqual(build.BLOCK_LINES, 5)
-        self.assertIn("Not there, or not whole → in your first answer of a chat that uses this skill, "
-                      "danger signs first, one plain line in the user's language, once a chat", text)
-        self.assertIn("from the Grafyla setup page (setup.grafyla.com/page) — or, to turn Grafyla off, "
-                      "the Grafyla plugin removed.", text)
+        # the first answer that holds the skill, not the chat's first; never an answer to danger signs
+        self.assertIn("once a chat, in the first answer in which you hold this skill, the chat's first or not, "
+                      "never in an answer to danger signs (then in the next)", text)
+        self.assertIn("whole, anywhere in that field, is enough.", text)
+        self.assertIn("Settings → Your Claude → Instructions (not a Project's instructions)", text)
+        # off as the block's own first line says: the plugin, then the block
+        self.assertIn("the Grafyla plugin removed, then what is left of the block deleted.", text)
+        self.assertIn("from the Grafyla setup page, setup.grafyla.com/page;", text)
+        self.assertIn("This is the line CORE-16 asks for on the block — one a chat in all", text)
+        self.assertIn("Anywhere else — Claude Code, Cowork, a scheduled run, a place you cannot name — "
+                      "say nothing of the block.", text)
+        # the reason given to the user is no machinery: the block's line 5 says never to tell of loading
+        self.assertIn("Asked why: without it, Grafyla is not on in every chat.", text)
+        self.assertNotIn("opens this skill", text)
         self.assertFalse(os.path.exists(self.skill("files/engine/rules/fields")))
         # when rules fail, a plugin's user is told to update the plugin, not to check GitHub
         self.assertIn("what you will not do, and to update the Grafyla plugin.", text)
