@@ -97,15 +97,16 @@ class Scenarios(unittest.TestCase):
         self.assertIn("«GRAFYLA START.», five numbered lines, «GRAFYLA END.»", text)
         self.assertEqual(build.BLOCK_LINES, 5)
         # the first answer that holds the skill, not the chat's first; never an answer to danger signs
-        self.assertIn("once a chat, in the first answer in which you hold this skill, whether or not it is the "
-                      "chat's first answer, never in an answer to danger signs (then in the next)", text)
+        self.assertIn("once a chat, unless an earlier answer you can see already said it, in the first answer in "
+                      "which you hold this skill, whether or not it is the chat's first answer, never in an answer "
+                      "to danger signs (then in the next)", text)
         # Cowork lives in the desktop app: named out before the list of places, not only after it
         self.assertIn("On Claude's apps — claude.ai, the chat of the desktop and phone apps, their Projects; "
                       "not Cowork, not Claude Code — ", text)
         self.assertIn("whole, anywhere in that field, is enough.", text)
         self.assertIn("Settings → Your Claude → Instructions (not a Project's instructions)", text)
         # off as the block's own first line says: the plugin, then the block
-        self.assertIn("the Grafyla plugin removed, then what is left of the block deleted.", text)
+        self.assertIn("the Grafyla plugin removed in Claude's Plugins, then what is left of the block deleted.", text)
         self.assertIn("from the Grafyla setup page, setup.grafyla.com/page;", text)
         self.assertIn("This is the line CORE-16 asks for on the block — one a chat in all", text)
         self.assertIn("Anywhere else — Claude Code, Cowork, a scheduled run, a place you cannot name — "
