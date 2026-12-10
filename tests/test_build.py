@@ -42,7 +42,9 @@ class Release:
         files = {"engine/rules/core.md": b"core rules\n", "engine/rules/health.md": b"health\n",
                  "engine/rules/topics.toml": b"[x]\n", "engine/rules/fields/fixed.md": field.encode(),
                  "engine/rules/fields/plugin.md": block.encode(),
-                 "engine/rules/fields/bot.md": b"not taken\n", "engine/checks/run.py": b"not taken\n"}
+                 "engine/rules/fields/bot.md": b"not taken\n", "engine/checks/run.py": b"not taken\n",
+                 "engine/scripts/__init__.py": b"", "engine/scripts/tests/test_dates.py": b"not taken\n",
+                 **{"engine/scripts/" + n: ("# %s\n" % n).encode() for n in build.SCRIPTS}}
         for p, data in files.items():
             os.makedirs(os.path.dirname(os.path.join(self.dir, "files", p)), exist_ok=True)
             wr(os.path.join(self.dir, "files", p), data)
@@ -136,6 +138,57 @@ class Scenarios(unittest.TestCase):
                          .replace(build.FAIL_WAS, build.FAIL_NOW))
         self.assertTrue(text.startswith('---\nname: grafyla\ndescription: "'))
         self.assertLessEqual(len(build.DESCRIPTION), 200)
+
+    def test_the_counting_scripts_are_in_the_skill_and_named_in_it(self):
+        self.check()
+        self.assertEqual(sorted(os.listdir(self.skill("scripts"))), sorted(build.SCRIPTS))
+        for n in build.SCRIPTS:
+            self.assertEqual(rd(self.skill("scripts", n)), rd(os.path.join(self.rel.dir, "files/engine/scripts", n)))
+        record = json.loads(rd(os.path.join(self.root, "source.json")))
+        self.assertEqual(sorted(k for k in record["files"] if k.startswith("scripts/")),
+                         sorted("scripts/" + n for n in build.SCRIPTS))
+        text = rd(self.skill("SKILL.md")).decode("utf-8")
+        # after the rules' paragraph, before what is said when they fail; each script named
+        self.assertLess(text.index("\nTOPIC RULES. "), text.index("\nCOUNTING. "))
+        self.assertLess(text.index("\nCOUNTING. "), text.index("\nIF RULES FAIL. "))
+        for n in build.SCRIPTS:
+            self.assertIn("`%s`" % n, text)
+        self.assertIn("the tool CORE-18 names", text)
+        self.assertIn("Answer only from what it prints: «ok» — its result, said in the user's language; «ask» — "
+                      "settle it as CORE-18 says, else that one question to the user; «refuse» for want of an input — "
+                      "get the input and run again; any other «refuse», or no run — CORE-18's way without a tool. "
+                      "Never a value of your own in place of its answer.", text)
+        # the JSON on standard input, so an apostrophe in it («McDonald's», «1'234») never breaks the shell
+        self.assertIn("<command> - <<'EOF'`", text)
+        self.assertIn("a sum through `record.py parse`, a date or a time through `record.py date`", text)
+        self.assertIn("their output, never your retyping, goes on to `money.py` and `dates.py`", text)
+        self.assertIn("are never shown to the user.", text)
+        # their tests and the package file stay in the release
+        self.assertFalse(os.path.exists(self.skill("scripts", "__init__.py")))
+        self.assertFalse(os.path.exists(self.skill("scripts", "tests")))
+
+    def test_hand_edit_of_a_script_is_refused(self):
+        p = self.skill("scripts", "money.py")
+        wr(p, rd(p) + b"print('0')\n")
+        with self.assertRaisesRegex(build.Refused, "money.py"):
+            self.check()
+
+    def test_a_release_with_other_scripts_stops_the_build(self):
+        for name, change in (("none", lambda m: [m["files"].pop("engine/scripts/" + n) for n in build.SCRIPTS]),
+                             ("one more", lambda m: m["files"].update({"engine/scripts/units.py": sha(b"u")})),
+                             ("one less", lambda m: m["files"].pop("engine/scripts/record.py"))):
+            with self.subTest(name):
+                rel = Release(os.path.join(self.tmp, "scr-" + name.replace(" ", "")))
+                change(rel.manifest)
+                rel.write_manifest()
+                with self.assertRaisesRegex(build.Refused, "COUNTING"):
+                    build.build(self.root, rel.tag, rel.dir, "local")
+
+    def test_a_script_not_its_manifest_is_refused(self):
+        rel = Release(os.path.join(self.tmp, "scr-sha"))
+        rel.edit("engine/scripts/dates.py", b"# changed\n")
+        with self.assertRaisesRegex(build.Refused, "dates.py is not the file"):
+            build.build(self.root, rel.tag, rel.dir, "local")
 
     def test_hand_edit_of_a_rules_file_is_refused(self):
         p = self.skill("files/engine/rules/core.md")
