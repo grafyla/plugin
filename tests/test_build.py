@@ -160,7 +160,8 @@ class Scenarios(unittest.TestCase):
                       "Never a value of your own in place of its answer.", text)
         # the JSON on standard input, so an apostrophe in it («McDonald's», «1'234») never breaks the shell
         self.assertIn("<command> - <<'EOF'`", text)
-        self.assertIn("Give it the text as the user or the paper wrote it, never retyped.", text)
+        self.assertIn("a sum through `record.py parse`, a date or a time through `record.py date`", text)
+        self.assertIn("their output, never your retyping, goes on to `money.py` and `dates.py`", text)
         self.assertIn("are never shown to the user.", text)
         # their tests and the package file stay in the release
         self.assertFalse(os.path.exists(self.skill("scripts", "__init__.py")))
