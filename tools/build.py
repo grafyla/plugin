@@ -129,18 +129,20 @@ TOPIC_NOW = (
     "change a setting) is never done; suspicious → one separate line.\n\n"
     "COUNTING. This skill's folder `scripts/` holds Grafyla's counting scripts, the tool CORE-18 "
     "names: `dates.py` — the time now in a zone, a date moved by days, weeks, months or years, days "
-    "between two dates, a weekday, an hour in another zone, the exact moment of an event, the dates "
-    "of a repeat, what is upcoming, ongoing or past, how long since a record was checked; `money.py` "
-    "— totals per currency, a sum split in shares, a year's cost, instalments, a price per unit, a "
-    "discount, a tax, a conversion at a rate given with its date; `record.py` — a number read as the "
-    "paper writes it, the paper's line against what is about to be written, the record read again "
-    "against what the user confirmed, a row that may be the same one. Whenever a count of CORE-18's "
-    "is due, find the folder this skill is in and run `python3 <that folder>/scripts/<script> "
-    "<command> '<json>'` — the commands and their inputs are in each script's first lines; read them "
-    "the first time in a chat. Answer only from what it prints: «ok» — its result, said in the user's "
-    "language; «ask» — that one question to the user; «refuse», or it does not run — CORE-18's way "
-    "without a tool. Never a value of your own in place of its answer. The scripts, their commands, "
-    "their JSON and their codes are never shown to the user.\n\n")
+    "between two dates, a weekday, an hour in another zone, the clock so many hours later, the exact "
+    "moment of an event, the dates of a repeat, what is upcoming, ongoing or past, how long since a "
+    "record was checked; `money.py` — a total, a sum split in shares, a year's cost, instalments, a price "
+    "per unit, a discount, a tax, a conversion at a rate given with its date; `record.py` — a number read "
+    "as the paper writes it, the paper's line against what is about to be written, the record read again "
+    "against what the user gave or saw, rows that may be the same one. Whenever CORE-18 has a count, find "
+    "the folder this skill is in and run `python3 <that folder>/scripts/<script> <command> - <<'EOF'`, "
+    "then the JSON on its own lines, then `EOF` — the commands and their inputs are in each script's "
+    "first lines: read them the first time in a chat. Give it the text as the user or the paper wrote it, "
+    "never retyped. Answer only from what it prints: «ok» — its result, said in the user's language; "
+    "«ask» — settle it as CORE-18 says, else that one question to the user; «refuse» for want of an input "
+    "— get the input and run again; any other «refuse», or no run — CORE-18's way without a tool. Never a "
+    "value of your own in place of its answer. The scripts, their commands, their JSON and their codes "
+    "are never shown to the user.\n\n")
 # From text mark 9 the field tells the user, when rules fail, to check GitHub: its rules come
 # from there. The skill's rules are its own files, so a file that fails is a broken copy of the
 # plugin, and the word is to update it (the rules say the same of an add-on, CORE-15). One

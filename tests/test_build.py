@@ -155,8 +155,12 @@ class Scenarios(unittest.TestCase):
             self.assertIn("`%s`" % n, text)
         self.assertIn("the tool CORE-18 names", text)
         self.assertIn("Answer only from what it prints: «ok» — its result, said in the user's language; «ask» — "
-                      "that one question to the user; «refuse», or it does not run — CORE-18's way without a tool. "
+                      "settle it as CORE-18 says, else that one question to the user; «refuse» for want of an input — "
+                      "get the input and run again; any other «refuse», or no run — CORE-18's way without a tool. "
                       "Never a value of your own in place of its answer.", text)
+        # the JSON on standard input, so an apostrophe in it («McDonald's», «1'234») never breaks the shell
+        self.assertIn("<command> - <<'EOF'`", text)
+        self.assertIn("Give it the text as the user or the paper wrote it, never retyped.", text)
         self.assertIn("are never shown to the user.", text)
         # their tests and the package file stay in the release
         self.assertFalse(os.path.exists(self.skill("scripts", "__init__.py")))
