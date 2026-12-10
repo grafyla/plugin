@@ -45,7 +45,13 @@ claude plugin install grafyla --marketplace grafyla/plugin
   once a chat, to paste it again, or to remove the plugin and then what is left of it (nothing in
   Claude Code, Cowork or a scheduled run); its last line, the text's mark, as in the release;
 - `rules-index.md` and `files/engine/rules/` — the topic index and the rules files of one release
-  of [grafyla/releases](https://github.com/grafyla/releases), byte for byte.
+  of [grafyla/releases](https://github.com/grafyla/releases), byte for byte;
+- `scripts/` — the release's counting scripts, `engine/scripts/dates.py`, `money.py` and `record.py`,
+  byte for byte: dates and time zones, exact money, a number read from a paper and a record checked
+  before and after it is written. SKILL.md's paragraph COUNTING, written by the build, says when Claude
+  runs which and that it answers only from what they print; the rules call them CORE-18's tool. Where a
+  script does not run, Claude says that nothing checked the count and shows its steps, as CORE-18 says
+  for every AI without the scripts.
 
 `plugins/grafyla/icon.png` is the Grafyla emblem, 512 px, named by `icon` in `plugin.json` for the
 plugin's listing; the check holds it to one sha256 (`ICON_SHA256` in `tools/build.py`), so a new
@@ -65,6 +71,8 @@ python3 -m unittest -v tests.test_build
 
 `build` reads the release at its tag with no token, checks each file against the release's
 manifest and refuses on any mismatch, or when the index names a file the skill would not hold. It
+refuses, too, a release whose counting scripts are not the ones `SCRIPTS` in `tools/build.py` names: the
+paragraph COUNTING names them, so a script more or less is read by a person, who updates both together. It
 also stops when a release changes the paragraph of the field text that the skill replaces: a
 person reads the new wording and updates `TOPIC_NOW` and `TOPIC_WAS_SHA256` in `tools/build.py`
 together. It stops, too, when the release's block (`files/engine/rules/fields/plugin.md`, which the
