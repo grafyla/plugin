@@ -143,7 +143,9 @@ TOPIC_NOW = (
     "as strings, never as bare numbers. A share of a sum is `split`; a plan of payments with dates is "
     "`instalments`; the totals of each currency are `sum` once per currency. Answer only from what it prints: «ok» — its result, said in the user's language; "
     "«ask» — settle it as CORE-18 says, else that one question to the user; «refuse» for want of an input "
-    "— get the input and run again; any other «refuse», or no run — CORE-18's way without a tool. Never a "
+    "— get the input and run again; for how you called it — call it as its first lines say and run "
+    "again; for what the user or the paper wrote — say plainly what does not fit and ask, never count it "
+    "yourself (CORE-18, «Never a guess»); no run — CORE-18's way without a tool. Never a "
     "value of your own in place of its answer. The scripts, their commands, their JSON and their codes "
     "are never shown to the user.\n\n")
 # From text mark 9 the field tells the user, when rules fail, to check GitHub: its rules come
