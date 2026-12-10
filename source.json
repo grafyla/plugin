@@ -1,16 +1,16 @@
 {
-  "release": "v0.1.27",
-  "commit": "e593a0f595622d8cb9fd0334b083dc7a940b70a1",
-  "manifest_sha256": "f911dce8a55e3b49bdb73c71dd6114c582f31754e0af1ecccd8f140966c913aa",
+  "release": "v0.1.28",
+  "commit": "21b3f0bb0d34a40b090a58d7352006b264994cb1",
+  "manifest_sha256": "fd60af79779885aa46b94aba4dfb6520302e5ad8dc1654a150f83f31aaa5aa05",
   "field_text": {
     "path": "files/engine/rules/fields/fixed.md",
     "sha256": "b20964a151c930b6ab8474cd6da11ec368749b2eaeeeee527c220facfdcd6bf2"
   },
-  "plugin_version": "0.1.9",
+  "plugin_version": "0.1.10",
   "files": {
     "files/engine/rules/README.md": "132c2c32cab6b0ae72165a1852ddb8e3fa701decf89efe852f19136c7e0ec06b",
     "files/engine/rules/calendar.md": "85f40db11f3f46c3d44dc5cb9ed1d2ae3b9df3161717229f8b1055e746a9f534",
-    "files/engine/rules/core.md": "ead9e0b5e05ba5decbf3e81f4cb0207d03a223485a61231cc4c1770160b17d85",
+    "files/engine/rules/core.md": "de369aa44ba5fe6483f39cb1c3778195fc8080c31b8823b16d37007e419ceb29",
     "files/engine/rules/documents.md": "c3c56819071a49847b1adc20f1f6395b1b66f7c00a55c46becd069a5a1995ace",
     "files/engine/rules/finance.md": "666aa0bae9686c44536e4f67cce8b8a0c063cf710718cb914d9269d466a529f9",
     "files/engine/rules/health.md": "47a413dd5ed683a8128ea3a30fd1ba19e00ee11b25387b4d5bb93670f16d066f",
@@ -21,7 +21,7 @@
     "files/engine/rules/routines.md": "9591ee98954236a6fce1563be8cae0b4d6610a051466d5536339f71207614b7c",
     "files/engine/rules/shopping.md": "ba4846632867459bd562654753e18e641334415aff06dabe68e5772d2e12b59b",
     "files/engine/rules/topics.toml": "586d3b7ac6584111fb744c5014d4a35ee981f82069585c75a359935e1c57cdc0",
-    "rules-index.md": "d3b9e6502c16b3ba92f4b4e4c96784f17ce6d3a488a74b253643edea3e19037f",
+    "rules-index.md": "2d35b427eb7c8bebd9a9c7d06f48cb3e1393de4d8e571a656d37b8a0de34ab55",
     "scripts/dates.py": "40959c346021f5505116d78085b90729e51f7134f516ffed0dc508379dc63a67",
     "scripts/money.py": "d2d6bdbb1e1397dd8469f1690d076dbd58fd546a616f30013fab4036089f807f",
     "scripts/record.py": "b2a39cb41724a63cf3b5fc1d5c0466dc1730b95981efd7c6cd526080ded82724"
