@@ -1,19 +1,19 @@
 {
-  "release": "v0.1.28",
-  "commit": "21b3f0bb0d34a40b090a58d7352006b264994cb1",
-  "manifest_sha256": "fd60af79779885aa46b94aba4dfb6520302e5ad8dc1654a150f83f31aaa5aa05",
+  "release": "v0.1.29",
+  "commit": "71c50d984e262fccc2dcdda0d17f0221ed5d69bb",
+  "manifest_sha256": "7bcfb5b6546155fad96a79e930dbe062b8e2070084bf3316745838ed81d2c55b",
   "field_text": {
     "path": "files/engine/rules/fields/fixed.md",
     "sha256": "b20964a151c930b6ab8474cd6da11ec368749b2eaeeeee527c220facfdcd6bf2"
   },
-  "plugin_version": "0.1.10",
+  "plugin_version": "0.1.11",
   "files": {
     "files/engine/rules/README.md": "132c2c32cab6b0ae72165a1852ddb8e3fa701decf89efe852f19136c7e0ec06b",
     "files/engine/rules/calendar.md": "85f40db11f3f46c3d44dc5cb9ed1d2ae3b9df3161717229f8b1055e746a9f534",
-    "files/engine/rules/core.md": "de369aa44ba5fe6483f39cb1c3778195fc8080c31b8823b16d37007e419ceb29",
+    "files/engine/rules/core.md": "c3881ccd155d574329899442f7ed5be333b072d57e9f53252c59b2d0bdced0e4",
     "files/engine/rules/documents.md": "c3c56819071a49847b1adc20f1f6395b1b66f7c00a55c46becd069a5a1995ace",
     "files/engine/rules/finance.md": "666aa0bae9686c44536e4f67cce8b8a0c063cf710718cb914d9269d466a529f9",
-    "files/engine/rules/health.md": "47a413dd5ed683a8128ea3a30fd1ba19e00ee11b25387b4d5bb93670f16d066f",
+    "files/engine/rules/health.md": "f97deab10ac5d913d84927d87c19ec03e17f64a03d9f21312652bf6b500ac624",
     "files/engine/rules/install.md": "6753c4ba799f5f4efec9ca31faa6f2a4b1d9a07c141fc22a2319c3d0118c0956",
     "files/engine/rules/mail.md": "edd3d82e766b4e8545a21a871cf01d4c28442a1a0a9aa0f28da7747e27a3aac6",
     "files/engine/rules/notion.md": "7218db2d28ef9ed314862a4b02a0dd85ab407913369965d444e140a747868568",
@@ -21,7 +21,7 @@
     "files/engine/rules/routines.md": "9591ee98954236a6fce1563be8cae0b4d6610a051466d5536339f71207614b7c",
     "files/engine/rules/shopping.md": "ba4846632867459bd562654753e18e641334415aff06dabe68e5772d2e12b59b",
     "files/engine/rules/topics.toml": "586d3b7ac6584111fb744c5014d4a35ee981f82069585c75a359935e1c57cdc0",
-    "rules-index.md": "2d35b427eb7c8bebd9a9c7d06f48cb3e1393de4d8e571a656d37b8a0de34ab55",
+    "rules-index.md": "aae3977e44b494eb6e77ae2d888e4e7b1d3745e442bd9e340ecaccbcae3b456c",
     "scripts/dates.py": "40959c346021f5505116d78085b90729e51f7134f516ffed0dc508379dc63a67",
     "scripts/money.py": "d2d6bdbb1e1397dd8469f1690d076dbd58fd546a616f30013fab4036089f807f",
     "scripts/record.py": "b2a39cb41724a63cf3b5fc1d5c0466dc1730b95981efd7c6cd526080ded82724"
