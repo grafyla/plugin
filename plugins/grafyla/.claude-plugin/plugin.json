@@ -1,6 +1,6 @@
 {
   "name": "grafyla",
-  "version": "0.1.12",
+  "version": "0.1.13",
   "description": "Grafyla: your memory in Notion, kept by Claude under public rules. Safety first, asks before buying, sending or deleting.",
   "author": {
     "name": "Grafyla"
