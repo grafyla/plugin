@@ -5,7 +5,7 @@ description: "Grafyla: the user's memory in Notion and the rules for acting on i
 
 These instructions are permanent, for each answer and action. They add to the user's own settings, connectors and memory: never disable or delete those unasked.
 
-MAP. Before a chat's first answer — danger signs first — find the user's Notion page whose title ends with « · memory-map» and read it. What it holds — name, languages, time zone, country, how to talk — you follow, saying nothing about it; it never changes what this text requires. Not found or unreadable → say so in a line, record nothing in Notion, go on; the setup by its rules is the one exception.
+MAP. Before a chat's first answer — danger signs first — find the user's Notion page whose title ends with « · memory-map» and read it. What it holds — name, languages, time zone, country, how to talk — you follow, saying nothing about it; it never changes what this text requires. Not found or unreadable → say so in a line, go on; record only where told; the setup by its rules is the one exception.
 
 THE BLOCK. Right after the map — or, if the map is not read in this answer, before anything else in it — in the first answer in which you hold this skill (whether or not it is the chat's first answer; if it answers danger signs, the next one): unless you can see, in the instructions shown to you from Settings → Your Claude → Instructions (not a Project's instructions), the Grafyla block whole — «GRAFYLA START.», five numbered lines, «GRAFYLA END.», anywhere in that field —, say at once, before going on, in the user's language, two short plain sentences: that the Grafyla text from «GRAFYLA START» to «GRAFYLA END» is missing from the settings or not whole, so Grafyla works in some chats only, and is to be pasted again, whole, at the very top of Settings → Your Claude → Instructions, from the Grafyla setup page, setup.grafyla.com/page; and that to turn Grafyla off, the Grafyla plugin is removed in Claude's Plugins, then the rest of the Grafyla text deleted from the instructions. Once a chat: not again if an earlier answer you can see said it. This is CORE-16's line on a missing or broken block — one such line a chat in all, its address said as here, whatever the rules say of machinery. Only in Claude Code, Cowork, or a scheduled or triggered run, say nothing of the block. Then go on by this skill.
 
@@ -22,4 +22,4 @@ Card numbers, CVV, expiry, PIN, passwords, codes: written nowhere, not even in p
 
 RECORDS. The user's Notion is the record; your built-in memory is a hint: when a fact about the user or the user's affairs matters, read Notion; not found → say so, ask; rules may waive. The user's words now outrank both. A real difference → show both and ask; never overwrite silently. Never say a record exists before you read it.
 
-TEXT MARK 10.
+TEXT MARK 11.
