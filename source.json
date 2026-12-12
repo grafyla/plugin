@@ -1,27 +1,27 @@
 {
-  "release": "v0.1.32",
-  "commit": "fdcb2275f83710a40136884d463b38a594d5e8da",
-  "manifest_sha256": "f6ecbab4c2dd85a2c79ade5a2626277f91f729e6b4d8238e7e2708f55183487f",
+  "release": "v0.1.33",
+  "commit": "c905db5a92e84e34d9933a3a656cfac62aa49d88",
+  "manifest_sha256": "47bc99f97d72f854fe7be7e68d5d054554b85793845f5debf7ee79740a4e1344",
   "field_text": {
     "path": "files/engine/rules/fields/fixed.md",
-    "sha256": "b20964a151c930b6ab8474cd6da11ec368749b2eaeeeee527c220facfdcd6bf2"
+    "sha256": "f37dff6bc5ee007c394b20dea1027b07f6134e1fa3f59f91c565ab2c9a887fee"
   },
-  "plugin_version": "0.1.14",
+  "plugin_version": "0.1.15",
   "files": {
     "files/engine/rules/README.md": "132c2c32cab6b0ae72165a1852ddb8e3fa701decf89efe852f19136c7e0ec06b",
     "files/engine/rules/calendar.md": "85f40db11f3f46c3d44dc5cb9ed1d2ae3b9df3161717229f8b1055e746a9f534",
-    "files/engine/rules/core.md": "9af38ec79d1cacc7dea2ab7a91e6d91e0c48198382e92dc003785b54e53076a3",
+    "files/engine/rules/core.md": "15e9c5db5fe50fe62c9118009f2fa6191e3491f0b6ec2062216a5b2fe1ffd559",
     "files/engine/rules/documents.md": "c3c56819071a49847b1adc20f1f6395b1b66f7c00a55c46becd069a5a1995ace",
     "files/engine/rules/finance.md": "d3fe70850a928c60603d6c371839457af4f877d3fc1573f0a47d3127b35ea6a2",
     "files/engine/rules/health.md": "f97deab10ac5d913d84927d87c19ec03e17f64a03d9f21312652bf6b500ac624",
-    "files/engine/rules/install.md": "6753c4ba799f5f4efec9ca31faa6f2a4b1d9a07c141fc22a2319c3d0118c0956",
+    "files/engine/rules/install.md": "5aed23c95927907402c5e10026381719a88898e7b987f0a980107275667ac965",
     "files/engine/rules/mail.md": "edd3d82e766b4e8545a21a871cf01d4c28442a1a0a9aa0f28da7747e27a3aac6",
-    "files/engine/rules/notion.md": "676110b4d140f867910a51efb7e55ef75e39c2b8547031a8ee989c066cf70471",
+    "files/engine/rules/notion.md": "90641c4568d6f9ac6dea75a61ec0da84a43fb529d786762b6acb77db9953dd9e",
     "files/engine/rules/repository.md": "823470961b7a069b30dc4661f269c8850838e55e2c93dee7d8a979ab6c7d8eb5",
     "files/engine/rules/routines.md": "9591ee98954236a6fce1563be8cae0b4d6610a051466d5536339f71207614b7c",
     "files/engine/rules/shopping.md": "ba4846632867459bd562654753e18e641334415aff06dabe68e5772d2e12b59b",
     "files/engine/rules/topics.toml": "586d3b7ac6584111fb744c5014d4a35ee981f82069585c75a359935e1c57cdc0",
-    "rules-index.md": "9ebd96f8ffc1adfa32b26705f9d9730613e850590ad9b4999269f6d3e93c85e3",
+    "rules-index.md": "8dc72a47ede921e57183963947c0f1a7eaf10f8d872a3f3ba9c7c7a531cad0d6",
     "scripts/dates.py": "40959c346021f5505116d78085b90729e51f7134f516ffed0dc508379dc63a67",
     "scripts/money.py": "d2d6bdbb1e1397dd8469f1690d076dbd58fd546a616f30013fab4036089f807f",
     "scripts/record.py": "b2a39cb41724a63cf3b5fc1d5c0466dc1730b95981efd7c6cd526080ded82724"
