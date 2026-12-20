@@ -90,12 +90,13 @@ class Scenarios(unittest.TestCase):
         self.assertNotIn("raw.githubusercontent.com", text)
         self.assertIn("Before any answer or action, read `rules-index.md` unless you hold it; on a topic it names, "
                       "first read that topic's files in full — yourself, unasked, once a chat per topic. "
-                      "One file a call: with your tool that reads a file where you have one, else with the "
-                      "shell in parts short enough to come back whole — any command's output, `cat`'s too, can "
-                      "come back cut short. A read cut short, at its end or in its middle, is read again from "
-                      "where it broke until you have seen the file's last line, before you answer — danger "
-                      "signs first, as SAFETY says; a file you cannot so read to its last line is a file not "
-                      "read (IF RULES FAIL). Unsure whose talk → one question.", text)
+                      "Each such file one a call: with your tool that reads a file where you have one, else — "
+                      "or for the rest of a file it cuts short — with the shell in parts short enough to come "
+                      "back whole; any command's output, `cat`'s too, can come back cut short. A read cut short, "
+                      "at its end or in its middle, is read again from where it broke until you have seen the "
+                      "file's last line, before you answer — danger signs first, as SAFETY says; a file you "
+                      "cannot so read to its last line is a file not read (IF RULES FAIL — said as a file that "
+                      "would not read whole). Unsure whose talk → one question.", text)
         self.assertIn("«The bot» there is you.", text)
         # the block in Claude's instructions: its own paragraph, after MAP and before TOPIC RULES,
         # the shape the build holds the release's block to, and what the user is told
@@ -136,8 +137,9 @@ class Scenarios(unittest.TestCase):
         self.assertNotIn("check GitHub", text)
         # «later»: the field's sentence replaced (run 2, item 7); the behaviour is measured by run 3
         self.assertIn("Never promise a later action that nothing will carry out — a reminder, a check, a message: "
-                      "where you would, offer an event instead; never one as an add-on to an answer from the "
-                      "user's own records.", text)
+                      "where you would, offer an event instead; never one the user did not ask or wish for, "
+                      "added to an answer from the user's own records or to a record the user chose over an "
+                      "event.", text)
         self.assertNotIn("No «later»", text)
         # CORE-16 reads a mark only as this line alone; anything added to it is no mark
         self.assertEqual([ln for ln in text.splitlines() if ln.startswith("TEXT MARK")],
