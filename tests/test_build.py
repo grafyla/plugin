@@ -89,10 +89,13 @@ class Scenarios(unittest.TestCase):
         self.assertNotIn("with your GitHub connector", text)
         self.assertNotIn("raw.githubusercontent.com", text)
         self.assertIn("Before any answer or action, read `rules-index.md` unless you hold it; on a topic it names, "
-                      "first read that topic's files in full — yourself, unasked, once a chat per topic, "
-                      "one file a call, with a tool that reads a file where you have one — not a shell's "
-                      "`cat`, whose output can be cut short; a read that comes back cut short is read on to the "
-                      "file's end before you answer. Unsure whose talk → one question.", text)
+                      "first read that topic's files in full — yourself, unasked, once a chat per topic. "
+                      "One file a call: with your tool that reads a file where you have one, else with the "
+                      "shell in parts short enough to come back whole — any command's output, `cat`'s too, can "
+                      "come back cut short. A read cut short, at its end or in its middle, is read again from "
+                      "where it broke until you have seen the file's last line, before you answer — danger "
+                      "signs first, as SAFETY says; a file you cannot so read to its last line is a file not "
+                      "read (IF RULES FAIL). Unsure whose talk → one question.", text)
         self.assertIn("«The bot» there is you.", text)
         # the block in Claude's instructions: its own paragraph, after MAP and before TOPIC RULES,
         # the shape the build holds the release's block to, and what the user is told
@@ -131,13 +134,16 @@ class Scenarios(unittest.TestCase):
         # when rules fail, a plugin's user is told to update the plugin, not to check GitHub
         self.assertIn("what you will not do, and to update the Grafyla plugin.", text)
         self.assertNotIn("check GitHub", text)
-        # «later»: an event in place of a promise, never one added to every answer (run 2, item 7)
-        self.assertIn("Never promise «later»; where you would promise it, offer an event instead.", text)
+        # «later»: the field's sentence replaced (run 2, item 7); the behaviour is measured by run 3
+        self.assertIn("Never promise a later action that nothing will carry out — a reminder, a check, a message: "
+                      "where you would, offer an event instead; never one as an add-on to an answer from the "
+                      "user's own records.", text)
         self.assertNotIn("No «later»", text)
         # CORE-16 reads a mark only as this line alone; anything added to it is no mark
         self.assertEqual([ln for ln in text.splitlines() if ln.startswith("TEXT MARK")],
                          ["TEXT MARK 10."])
-        # the rest of the field text, word for word: only the two places the build names differ
+        # the rest of the field text, word for word: only the three places the build names differ —
+        # the TOPIC RULES paragraph, FAIL and LATER
         self.assertEqual(text.split("\n---\n\n", 1)[1].replace(build.TOPIC_NOW, ""),
                          FIELD.replace(FIELD[FIELD.find("TOPIC RULES."):FIELD.find("IF RULES FAIL.")], "")
                          .replace(build.FAIL_WAS, build.FAIL_NOW)
