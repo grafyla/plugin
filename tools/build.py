@@ -173,7 +173,8 @@ FAIL_NOW = "what you will not do, and to update the Grafyla plugin."
 LATER_WAS = "No «later»: offer an event."
 LATER_NOW = ("Never promise a later action that nothing will carry out — a reminder, a check, a message: "
              "where you would, offer an event instead; never one the user did not ask or wish for, added "
-             "to an answer from the user's own records or to a record the user chose over an event.")
+             "to an answer from the user's own records, and none at all to a record the user chose over an "
+             "event.")
 MARK = re.compile(r"^TEXT MARK (\d+)\.$", re.M)
 
 

@@ -138,8 +138,8 @@ class Scenarios(unittest.TestCase):
         # «later»: the field's sentence replaced (run 2, item 7); the behaviour is measured by run 3
         self.assertIn("Never promise a later action that nothing will carry out — a reminder, a check, a message: "
                       "where you would, offer an event instead; never one the user did not ask or wish for, "
-                      "added to an answer from the user's own records or to a record the user chose over an "
-                      "event.", text)
+                      "added to an answer from the user's own records, and none at all to a record the user "
+                      "chose over an event.", text)
         self.assertNotIn("No «later»", text)
         # CORE-16 reads a mark only as this line alone; anything added to it is no mark
         self.assertEqual([ln for ln in text.splitlines() if ln.startswith("TEXT MARK")],

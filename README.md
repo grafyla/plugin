@@ -83,7 +83,7 @@ BLOCK describes: then THE BLOCK in `TOPIC_NOW` and `BLOCK_LINES` change together
 fail the field says to check GitHub, the skill says to update the plugin (`FAIL_WAS`, `FAIL_NOW`). And one from
 plugin 0.1.23: where the field says «No «later»: offer an event.», the skill says never to promise a later action
 that nothing will carry out, to offer an event where it would, and never one the user did not ask or wish
-for, added to an answer from the user's own records or to a record chosen over an event (`LATER_WAS`,
-`LATER_NOW`). The workflow `check` runs the check and its scenarios on every pull request, on each
+for, added to an answer from the user's own records, and none at all to a record chosen over an event
+(`LATER_WAS`, `LATER_NOW`). The workflow `check` runs the check and its scenarios on every pull request, on each
 push to `main` and every night; on a pull request it also fails a change to the plugin whose
 version did not go up — Claude gives people a new copy only when the version changes.
