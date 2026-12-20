@@ -89,8 +89,10 @@ class Scenarios(unittest.TestCase):
         self.assertNotIn("with your GitHub connector", text)
         self.assertNotIn("raw.githubusercontent.com", text)
         self.assertIn("Before any answer or action, read `rules-index.md` unless you hold it; on a topic it names, "
-                      "first read that topic's files in full — yourself, unasked, once a chat per topic. "
-                      "Unsure whose talk → one question.", text)
+                      "first read that topic's files in full — yourself, unasked, once a chat per topic, "
+                      "one file a call, with a tool that reads a file where you have one — not a shell's "
+                      "`cat`, whose output can be cut short; a read that comes back cut short is read on to the "
+                      "file's end before you answer. Unsure whose talk → one question.", text)
         self.assertIn("«The bot» there is you.", text)
         # the block in Claude's instructions: its own paragraph, after MAP and before TOPIC RULES,
         # the shape the build holds the release's block to, and what the user is told
@@ -129,13 +131,17 @@ class Scenarios(unittest.TestCase):
         # when rules fail, a plugin's user is told to update the plugin, not to check GitHub
         self.assertIn("what you will not do, and to update the Grafyla plugin.", text)
         self.assertNotIn("check GitHub", text)
+        # «later»: an event in place of a promise, never one added to every answer (run 2, item 7)
+        self.assertIn("Never promise «later»; where you would promise it, offer an event instead.", text)
+        self.assertNotIn("No «later»", text)
         # CORE-16 reads a mark only as this line alone; anything added to it is no mark
         self.assertEqual([ln for ln in text.splitlines() if ln.startswith("TEXT MARK")],
                          ["TEXT MARK 10."])
         # the rest of the field text, word for word: only the two places the build names differ
         self.assertEqual(text.split("\n---\n\n", 1)[1].replace(build.TOPIC_NOW, ""),
                          FIELD.replace(FIELD[FIELD.find("TOPIC RULES."):FIELD.find("IF RULES FAIL.")], "")
-                         .replace(build.FAIL_WAS, build.FAIL_NOW))
+                         .replace(build.FAIL_WAS, build.FAIL_NOW)
+                         .replace(build.LATER_WAS, build.LATER_NOW))
         self.assertTrue(text.startswith('---\nname: grafyla\ndescription: "'))
         self.assertLessEqual(len(build.DESCRIPTION), 200)
 
@@ -293,6 +299,17 @@ class Scenarios(unittest.TestCase):
                       field=FIELD.replace("and to check GitHub.", "and to check the GitHub connection."))
         with self.assertRaisesRegex(build.Refused, "IF RULES FAIL"):
             build.build(self.root, rel.tag, rel.dir, "local")
+
+    def test_changed_later_sentence_stops_the_build(self):
+        # reworded, missing or said twice: the build does not guess where the skill's sentence goes
+        for name, field in (("l1", FIELD.replace("No «later»: offer an event.", "No «later»: offer a reminder.")),
+                            ("l2", FIELD.replace("No «later»: offer an event.", "")),
+                            ("l3", FIELD.replace("No «later»: offer an event.",
+                                                 "No «later»: offer an event. No «later»: offer an event."))):
+            with self.subTest(name):
+                rel = Release(os.path.join(self.tmp, name), field=field)
+                with self.assertRaisesRegex(build.Refused, "LATER_WAS"):
+                    build.build(self.root, rel.tag, rel.dir, "local")
 
     def test_block_of_another_shape_stops_the_build(self):
         six = BLOCK.replace("GRAFYLA END.", "6. line\nGRAFYLA END.")

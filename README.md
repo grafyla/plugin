@@ -78,6 +78,8 @@ person reads the new wording and updates `TOPIC_NOW` and `TOPIC_WAS_SHA256` in `
 together. It stops, too, when the release's block (`files/engine/rules/fields/plugin.md`, which the
 skill does not hold) is not «GRAFYLA START.», five numbered lines, «GRAFYLA END.», the shape THE
 BLOCK describes: then THE BLOCK in `TOPIC_NOW` and `BLOCK_LINES` change together. One sentence more is replaced the same way, from the field text of mark 9 on: when rules
-fail the field says to check GitHub, the skill says to update the plugin (`FAIL_WAS`, `FAIL_NOW`). The workflow `check` runs the check and its scenarios on every pull request, on each
+fail the field says to check GitHub, the skill says to update the plugin (`FAIL_WAS`, `FAIL_NOW`). And one from
+plugin 0.1.23: where the field says «No «later»: offer an event.», the skill says never to promise «later» and,
+where it would, to offer an event instead (`LATER_WAS`, `LATER_NOW`). The workflow `check` runs the check and its scenarios on every pull request, on each
 push to `main` and every night; on a pull request it also fails a change to the plugin whose
 version did not go up — Claude gives people a new copy only when the version changes.
