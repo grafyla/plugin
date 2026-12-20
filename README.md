@@ -38,9 +38,10 @@ claude plugin install grafyla --marketplace grafyla/plugin
 `plugins/grafyla/skills/grafyla/` is one skill:
 
 - `SKILL.md` — the Grafyla instruction text for Claude: the field text of the release
-  (`files/engine/rules/fields/fixed.md`) with one paragraph replaced, so that the rules are read
-  from the skill's own files and never from GitHub or the web, and one paragraph of the skill's
-  own before it, THE BLOCK: right after the map, in the first answer that holds the skill, check
+  (`files/engine/rules/fields/fixed.md`) with its paragraph TOPIC RULES replaced, so that the rules are read
+  from the skill's own files and never from GitHub or the web, two of its sentences replaced (on
+  rules that fail and on «later», below), and two paragraphs of the skill's own — COUNTING after it
+  (`scripts/`, below) and THE BLOCK before it: right after the map, in the first answer that holds the skill, check
   Settings → Your Claude → Instructions for the block; missing or not whole, one plain line at once,
   once a chat, to paste it again, or to remove the plugin and then what is left of it (nothing in
   Claude Code, Cowork or a scheduled run); its last line, the text's mark, as in the release;
@@ -58,7 +59,8 @@ plugin's listing; the check holds it to one sha256 (`ICON_SHA256` in `tools/buil
 image is a change a person makes on purpose.
 
 `source.json` records which release that is, the commit of its tag, the sha256 of every file
-taken and the plugin's version. The replaced paragraph and the skill's description are in
+taken and the plugin's version. The replaced paragraph, the two replaced sentences (below) and the
+skill's description are in
 `tools/build.py`; no file of the skill is edited by hand.
 
 ## A new version
@@ -78,6 +80,10 @@ person reads the new wording and updates `TOPIC_NOW` and `TOPIC_WAS_SHA256` in `
 together. It stops, too, when the release's block (`files/engine/rules/fields/plugin.md`, which the
 skill does not hold) is not «GRAFYLA START.», five numbered lines, «GRAFYLA END.», the shape THE
 BLOCK describes: then THE BLOCK in `TOPIC_NOW` and `BLOCK_LINES` change together. One sentence more is replaced the same way, from the field text of mark 9 on: when rules
-fail the field says to check GitHub, the skill says to update the plugin (`FAIL_WAS`, `FAIL_NOW`). The workflow `check` runs the check and its scenarios on every pull request, on each
+fail the field says to check GitHub, the skill says to update the plugin (`FAIL_WAS`, `FAIL_NOW`). And one from
+plugin 0.1.23: where the field says «No «later»: offer an event.», the skill says never to promise a later action
+that nothing will carry out, to offer an event where it would, and never one the user did not ask or wish
+for, added to an answer from the user's own records, and none at all to a record chosen over an event
+(`LATER_WAS`, `LATER_NOW`). The workflow `check` runs the check and its scenarios on every pull request, on each
 push to `main` and every night; on a pull request it also fails a change to the plugin whose
 version did not go up — Claude gives people a new copy only when the version changes.
