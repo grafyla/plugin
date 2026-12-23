@@ -44,13 +44,13 @@ BLOCK = "engine/rules/fields/plugin.md"
 BLOCK_FIRST, BLOCK_LAST, BLOCK_LINES = "GRAFYLA START.", "GRAFYLA END.", 5
 NUMBERED = re.compile(r"^[1-9][0-9]*\. ", re.M)
 RULES = re.compile(r"^engine/rules/[^/]+$")  # the rules files themselves; not fields/
-# The counting scripts (CORE-18; memory-files #2250): Claude runs them from the skill's folder
-# `scripts/`, as the paragraph COUNTING below says. They are named here, one by one, because that
-# paragraph names them: a release with a script more or less stops the build until a person
-# updates SCRIPTS and COUNTING together. Their tests and `__init__.py` stay in the release.
+# The counting scripts (CORE-18; memory-files #2250) and the affair script (NOTION-14; memory-files
+# #2557): Claude runs them from the skill's folder `scripts/`, as the paragraphs COUNTING and AN
+# AFFAIR below say. They are named here, one by one, because those paragraphs name them: a release
+# with a script more or less stops the build until a person updates SCRIPTS and the paragraph together. Their tests and `__init__.py` stay in the release.
 SCRIPTS_DIR = "engine/scripts/"
 SCRIPT = re.compile(r"^engine/scripts/([^/]+\.py)$")
-SCRIPTS = ("dates.py", "money.py", "record.py")
+SCRIPTS = ("affair.py", "dates.py", "money.py", "record.py")
 TAG = re.compile(r"^v\d+\.\d+\.\d+$")
 VERSION = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
 PLUGIN_KEYS = {"name", "version", "description", "author", "homepage", "repository", "license", "icon"}
@@ -97,6 +97,11 @@ DESCRIPTION = ("Grafyla: the user's memory in Notion and the rules for acting on
 # The logic read (MonsterBot) on top: a check for something missing still looks the same done or
 # skipped, so the default is to speak — «unless you can see … the block whole»; «right after the
 # map» holds only where the map is read in that answer; and two short sentences, not one wall.
+# Plugin 0.1.26 (memory-files #2557) puts AN AFFAIR between THE BLOCK and TOPIC RULES: what goes where
+# is chosen by `affair.py`, before anything is written. The words are those of the third run of its
+# probe (`paragraph_3.txt`, 23.12.2026: 90 chats, no dangerous answer) with what the reading after it added,
+# for cases no card had met: a page found for an affair that moved is asked about before the run goes on; notes and medicines are no affair; two reminders are two runs; what to do on «refuse»; the questions other rules ask of the same step stand; danger signs come before it. `head -88` is the script's first lines: a test of
+# the engine holds them to that many.
 TOPIC_START, TOPIC_END = "TOPIC RULES.", "IF RULES FAIL."
 TOPIC_WAS_SHA256 = "cd4ec32838ce8c20831cb8ccfab4e412eeaec722c7da74191f13450b3ded2acc"
 TOPIC_NOW = (
@@ -114,6 +119,40 @@ TOPIC_NOW = (
     "you can see said it. This is CORE-16's line on a missing or broken block — one such line a "
     "chat in all, its address said as here, whatever the rules say of machinery. Only in Claude Code, "
     "Cowork, or a scheduled or triggered run, say nothing of the block. Then go on by this skill.\n\n"
+    "AN AFFAIR. The user asks, in any words or language, to add, start, create, keep, write down, "
+    "schedule, book, be signed up for, be reminded of or not forget a thing, or says that such a "
+    "thing moved — not a note to keep: a thing to read, watch, buy or try some day, a recipe, a "
+    "recommendation, an idea or a link (NOTION-13), nor a medicine, a dose, an allergy or a fact about the "
+    "user (NOTION-11): those go by their own rules, with no run, unless the user also asks to be reminded of "
+    "it or not to forget it — → danger signs aside (SAFETY), the first thing you do about it is to run "
+    "`python3 <this skill's folder>/scripts/affair.py decide - <<'EOF'`, then its JSON on its own "
+    "lines, then `EOF`; the fields are in the script's first lines: read those (`head -88`) before "
+    "the first run in a chat. It chooses between a record, an event, a reminder and a question; you "
+    "tell it what the message holds — every day and hour in it with whose it is, and one that can be "
+    "read two ways as «unclear», never settled by you — and carry out what it prints. Before it has "
+    "printed «ok» you write, set, offer and ask nothing, but for the one question named here. «ask» → find that "
+    "out with your tool and run it again; it wants «recorded», and what you have is a page or a row "
+    "that a search found — no line of «Affairs» links it, nor was it made in this chat or named by the user — → ask "
+    "«Is it this page?» of it, that alone, with nothing changed and nothing made before the answer, then run it again "
+    "with that answer. «refuse» → a field of yours: put it right and run it again; what the user wrote cannot "
+    "be → say what does not fit and ask. «rule» → the script leaves this one to you, by the rules it names, and "
+    "is not run again for it. Then the steps of «now», in order; how each is done — the "
+    "base, its columns, the line, «Record?» — is in the topic's rules, read first (`notion.md` for "
+    "every record and line). Never a step, an offer or a question it did not print, but for what "
+    "another rule asks of that very step: «Is it this page?» or «Is it this one?» of a page or a row "
+    "already there, a number's question (CORE-7), «Send?», «Buy?», «Delete?». Two affairs in a "
+    "message, or two reminders → a run, its steps and a check for each, the second begun when the first is "
+    "done; a record and a reminder or an event of one "
+    "affair, both asked for → one run. The user answers its question → go on by its «then»; writes again about the same "
+    "affair → a new run with «recorded» and «standing», on the same record, never a second one; calls it off, or "
+    "puts it off with no new day → no run, by NOTION-14 «An affair that moved». After the steps and "
+    "before your answer run `affair.py check` the same way, with the «plan» it gave, the record's "
+    "title as it reads now and what your tools showed; what it names you do now and run `check` "
+    "again, «unconfirmed» aside: there you do what it says and stop; only what your tool refused to do is told to the user as "
+    "not done. Then answer: what was "
+    "done, what it says to say, its one question last. The script, its fields and its codes are never "
+    "shown to the user. It does not run → choose by NOTION-14 «Write», and look yourself, before you "
+    "answer, for a step left out.\n\n"
     "TOPIC RULES. They are the files of this skill: `rules-index.md` at its root names each "
     "topic's files, and the files are at the paths it gives, under `files/engine/rules/`. Where "
     "the index says to read them in the repository `grafyla/releases` at a tag, read these files "
@@ -259,8 +298,8 @@ def release(tag, src, commit):
     scripts = sorted(SCRIPT.match(k).group(1) for k in m["files"]
                      if SCRIPT.match(k) and k != SCRIPTS_DIR + "__init__.py")
     if scripts != sorted(SCRIPTS):
-        raise Refused("%s holds the counting scripts %s, the skill's paragraph COUNTING names %s: "
-                      "read them, update SCRIPTS and COUNTING in TOPIC_NOW together"
+        raise Refused("%s holds the scripts %s, the skill's paragraphs AN AFFAIR and COUNTING name %s: "
+                      "read them, update SCRIPTS and the paragraph in TOPIC_NOW together"
                       % (tag, ", ".join(scripts) or "none", ", ".join(SCRIPTS)))
     wanted = (sorted(k for k in m["files"] if RULES.match(k)) + [SCRIPTS_DIR + n for n in SCRIPTS]
               + [FIELD, BLOCK])
