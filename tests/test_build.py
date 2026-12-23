@@ -162,11 +162,13 @@ class Scenarios(unittest.TestCase):
         self.assertEqual(sorted(k for k in record["files"] if k.startswith("scripts/")),
                          sorted("scripts/" + n for n in build.SCRIPTS))
         text = rd(self.skill("SKILL.md")).decode("utf-8")
-        # after the rules' paragraph, before what is said when they fail; each script named
+        # after the rules' paragraph, before what is said when they fail; each script named; the affair's before both
+        self.assertLess(text.index("\nTHE BLOCK. "), text.index("\nAN AFFAIR. "))
+        self.assertLess(text.index("\nAN AFFAIR. "), text.index("\nTOPIC RULES. "))
         self.assertLess(text.index("\nTOPIC RULES. "), text.index("\nCOUNTING. "))
         self.assertLess(text.index("\nCOUNTING. "), text.index("\nIF RULES FAIL. "))
         for n in build.SCRIPTS:
-            self.assertIn("`%s`" % n, text)
+            self.assertRegex(text, r"[`/]%s[` ]" % re.escape(n))
         self.assertIn("the tool CORE-18 names", text)
         self.assertIn("Answer only from what it prints: «ok» — its result, said in the user's language; «ask» — "
                       "settle it as CORE-18 says: the likely reading, said in a few words; one question only where CORE-19 asks one; «refuse» for want of an input — "
@@ -182,6 +184,22 @@ class Scenarios(unittest.TestCase):
         # their tests and the package file stay in the release
         self.assertFalse(os.path.exists(self.skill("scripts", "__init__.py")))
         self.assertFalse(os.path.exists(self.skill("scripts", "tests")))
+
+    def test_the_affair_paragraph_says_when_to_run_and_what_it_never_overrides(self):
+        text = rd(self.skill("SKILL.md")).decode("utf-8")
+        p = text[text.index("AN AFFAIR. "):text.index("TOPIC RULES. ")]
+        for said in ("danger signs aside (SAFETY), the first thing you do about it is to run",
+                     "a recipe, a recommendation, an idea or a link (NOTION-13), nor a medicine",
+                     "«refuse» → a field of yours: put it right and run it again",
+                     "«rule» → the script leaves this one to you, by the rules it names",
+                     "scripts/affair.py decide - <<'EOF'`", "(`head -88`)",
+                     "Before it has printed «ok» you write, set, offer and ask nothing.",
+                     "one that can be read two ways as «unclear», never settled by you",
+                     "a number's question (CORE-7), «Send?», «Buy?», «Delete?».",
+                     "on the same record, never a second one",
+                     "before your answer run `affair.py check` the same way",
+                     "are never shown to the user", "It does not run → choose by NOTION-14 «Write»"):
+            self.assertIn(said, p)
 
     def test_hand_edit_of_a_script_is_refused(self):
         p = self.skill("scripts", "money.py")
