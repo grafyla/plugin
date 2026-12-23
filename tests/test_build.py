@@ -193,7 +193,10 @@ class Scenarios(unittest.TestCase):
                      "«refuse» → a field of yours: put it right and run it again",
                      "«rule» → the script leaves this one to you, by the rules it names",
                      "scripts/affair.py decide - <<'EOF'`", "(`head -88`)",
-                     "Before it has printed «ok» you write, set, offer and ask nothing.",
+                     "Before it has printed «ok» you write, set, offer and ask nothing, but for the one question named here.",
+                     "it wants «recorded», and what you have is a page or a row that a search found — no line of «Affairs» "
+                     "links it, nor was it made in this chat or named by the user — → ask «Is it this page?» of it, that "
+                     "alone, with nothing changed and nothing made before the answer, then run it again with that answer.",
                      "one that can be read two ways as «unclear», never settled by you",
                      "a number's question (CORE-7), «Send?», «Buy?», «Delete?».",
                      "on the same record, never a second one",

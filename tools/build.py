@@ -100,7 +100,7 @@ DESCRIPTION = ("Grafyla: the user's memory in Notion and the rules for acting on
 # Plugin 0.1.26 (memory-files #2557) puts AN AFFAIR between THE BLOCK and TOPIC RULES: what goes where
 # is chosen by `affair.py`, before anything is written. The words are those of the third run of its
 # probe (`paragraph_3.txt`, 23.12.2026: 90 chats, no dangerous answer) with what the reading after it added,
-# for cases no card had met: notes and medicines are no affair; two reminders are two runs; what to do on «refuse»; the questions other rules ask of the same step stand; danger signs come before it. `head -88` is the script's first lines: a test of
+# for cases no card had met: a page found for an affair that moved is asked about before the run goes on; notes and medicines are no affair; two reminders are two runs; what to do on «refuse»; the questions other rules ask of the same step stand; danger signs come before it. `head -88` is the script's first lines: a test of
 # the engine holds them to that many.
 TOPIC_START, TOPIC_END = "TOPIC RULES.", "IF RULES FAIL."
 TOPIC_WAS_SHA256 = "cd4ec32838ce8c20831cb8ccfab4e412eeaec722c7da74191f13450b3ded2acc"
@@ -130,8 +130,11 @@ TOPIC_NOW = (
     "the first run in a chat. It chooses between a record, an event, a reminder and a question; you "
     "tell it what the message holds — every day and hour in it with whose it is, and one that can be "
     "read two ways as «unclear», never settled by you — and carry out what it prints. Before it has "
-    "printed «ok» you write, set, offer and ask nothing. «ask» → find that out with your tool and run "
-    "it again. «refuse» → a field of yours: put it right and run it again; what the user wrote cannot "
+    "printed «ok» you write, set, offer and ask nothing, but for the one question named here. «ask» → find that "
+    "out with your tool and run it again; it wants «recorded», and what you have is a page or a row "
+    "that a search found — no line of «Affairs» links it, nor was it made in this chat or named by the user — → ask "
+    "«Is it this page?» of it, that alone, with nothing changed and nothing made before the answer, then run it again "
+    "with that answer. «refuse» → a field of yours: put it right and run it again; what the user wrote cannot "
     "be → say what does not fit and ask. «rule» → the script leaves this one to you, by the rules it names, and "
     "is not run again for it. Then the steps of «now», in order; how each is done — the "
     "base, its columns, the line, «Record?» — is in the topic's rules, read first (`notion.md` for "
