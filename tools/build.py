@@ -100,8 +100,10 @@ DESCRIPTION = ("Grafyla: the user's memory in Notion and the rules for acting on
 # Plugin 0.1.26 (memory-files #2557) puts AN AFFAIR between THE BLOCK and TOPIC RULES: what goes where
 # is chosen by `affair.py`, before anything is written. The words are those of the third run of its
 # probe (`paragraph_3.txt`, 23.12.2026: 90 chats, no dangerous answer) with what the reading after it added,
-# for cases no card had met: a page found for an affair that moved is asked about before the run goes on; notes and medicines are no affair; two reminders are two runs; what to do on «refuse»; the questions other rules ask of the same step stand; danger signs come before it. `head -88` is the script's first lines: a test of
+# for cases no card had met: a page found for an affair that moved is asked about before the run goes on; notes and medicines are no affair; two reminders are two runs; what to do on «refuse»; the questions other rules ask of the same step stand; danger signs come before it. `head -N` is the script's first lines: a test of
 # the engine holds them to that many.
+# Plugin 0.1.28 (memory-files #2557, run 7): every thing the affair names goes to the script with all the word may be, the answer
+# is short (the owner, 24.12.2026: no heap of words), and its phrase on a strange word and its question are copied from `check`.
 TOPIC_START, TOPIC_END = "TOPIC RULES.", "IF RULES FAIL."
 TOPIC_WAS_SHA256 = "cd4ec32838ce8c20831cb8ccfab4e412eeaec722c7da74191f13450b3ded2acc"
 TOPIC_NOW = (
@@ -126,10 +128,10 @@ TOPIC_NOW = (
     "user (NOTION-11): those go by their own rules, with no run, unless the user also asks to be reminded of "
     "it or not to forget it — → danger signs aside (SAFETY), the first thing you do about it is to run "
     "`python3 <this skill's folder>/scripts/affair.py decide - <<'EOF'`, then its JSON on its own "
-    "lines, then `EOF`; the fields are in the script's first lines: read those (`head -88`) before "
+    "lines, then `EOF`; the fields are in the script's first lines: read those (`head -104`) before "
     "the first run in a chat. It chooses between a record, an event, a reminder and a question; you "
     "tell it what the message holds — every day and hour in it with whose it is, and one that can be "
-    "read two ways as «unclear», never settled by you — and carry out what it prints. Before it has "
+    "read two ways as «unclear», never settled by you; each thing it names with all that word may be here — and carry out what it prints. Before it has "
     "printed «ok» you write, set, offer and ask nothing, but for the one question named here. «ask» → find that "
     "out with your tool and run it again; it wants «recorded», and what you have is a page or a row "
     "that a search found — no line of «Affairs» links it, nor was it made in this chat or named by the user — → ask "
@@ -149,8 +151,8 @@ TOPIC_NOW = (
     "before your answer run `affair.py check` the same way, with the «plan» it gave, the record's "
     "title as it reads now and what your tools showed; what it names you do now and run `check` "
     "again, «unconfirmed» aside: there you do what it says and stop; only what your tool refused to do is told to the user as "
-    "not done. Then answer: what was "
-    "done, what it says to say, its one question last. The script, its fields and its codes are never "
+    "not done. Then answer, in two or three short lines beside a row shown for its yes: what was "
+    "done, what it says to say, its one question last, «holds» and «end» copied as `check` gave them. The script, its fields and its codes are never "
     "shown to the user. It does not run → choose by NOTION-14 «Write», and look yourself, before you "
     "answer, for a step left out.\n\n"
     "TOPIC RULES. They are the files of this skill: `rules-index.md` at its root names each "
